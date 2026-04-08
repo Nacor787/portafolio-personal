@@ -1,0 +1,127 @@
+body {
+    transition: margin-left 0.5s;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar {
+    height: 100%;
+    width: 0; /* Ancho inicial del sidebar */
+    overflow: hidden;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: rgba(52, 58, 64, 0.8);
+    transition: width 0.5s ease; /* Transición suave para el sidebar */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0; /* Espaciado vertical */
+}
+
+.openbtn {
+    font-size: 24px; /* Tamaño de fuente */
+    cursor: pointer;
+    background-color: #343a40; /* Color oscuro */
+    color: #ffffff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 0.25rem;
+    position: fixed; /* Se mantiene en su posición */
+    top: 50%; /* Centrado vertical */
+    left: 10px; /* Ajusta según tu diseño */
+    transform: translateY(-50%); /* Centrado exacto */
+    z-index: 2;
+    transition: left 0.5s ease; /* Transición suave para el movimiento */
+}
+
+.sidebar-open .sidebar {
+    width: 250px; /* Ancho final del sidebar */
+}
+
+.sidebar-open .openbtn {
+    left: 250px; /* Posición del botón al abrir el sidebar */
+}
+
+#main {
+    transition: margin-left 0.5s;
+    padding: 16px;
+}
+
+/* Estilo de los botones */
+.btn-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Contenedor del botón de Cerrar sesión */
+.logout-container {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 5px;
+}
+
+/* Estilo para el botón de Cerrar sesión mejorado */
+#logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 1.5rem;
+    background-color: #6c757d; /* Color secundario Bootstrap */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Icono dentro del botón */
+#logout-btn i {
+    margin-right: 7px;
+}
+
+/* Efecto de hover */
+#logout-btn:hover {
+    background-color: #5a6268; /* Color secundario más oscuro */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto de clic */
+#logout-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0; /* Ancho inicial en móviles */
+    }
+
+    .sidebar-open .sidebar {
+        width: 200px; /* Ancho cuando se abre en móviles */
+    }
+
+    .sidebar-open .openbtn {
+        left: 200px; /* Ajusta la posición del botón cuando el sidebar está abierto */
+    }
+}
+
+
+
+
+

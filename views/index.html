@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacor Ayala — Desarrollador GIS & Web Developer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portafolio de Nacor Ayala — Desarrollador Web especializado en JavaScript, Node.js, Python, QGIS, GeoServer, PostGIS y OpenLayers.">
+    <meta property="og:title" content="Nacor Ayala — Desarrollador GIS & Web Developer">
+    <meta property="og:description"
+        content="Especializado en Sistemas de Información Geográfica, desarrollo web moderno y datos espaciales.">
+    <meta property="og:image" content="../public/img/yo.jpeg">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- External Dependencies -->
+    <link href="../public/libs/boostrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../public/openlayers/ol.css">
+
+    <!-- Portfolio Styles -->
+    <link rel="stylesheet" href="../public/css/styles.css">
+    <link rel="stylesheet" href="../public/css/mep.css">
+</head>
+
+<body>
+    <!-- Vanta Globe Background -->
+    <div id="background"></div>
+
+    <!-- ============================
+         NAVBAR
+         ============================ -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="main-navbar">
+            <div class="container">
+                <a class="navbar-brand" href="#home">NA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#mapas">Mapas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills">Habilidades</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============================
+             HERO
+             ============================ -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content text-center">
+                    <h1>Nacor Ayala</h1>
+                    <div class="typewriter-wrapper">
+                        <span id="typewriter"></span><span class="cursor"></span>
+                    </div>
+                    <p class="hero-subtitle">Especializado en Desarrollo de Sistemas de Información Geográfica</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn-outline-neon">Ver Proyectos</a>
+                        <a href="#contact" class="btn-neon">Contactar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             ABOUT
+             ============================ -->
+        <section id="about" class="animate-on-scroll">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Sobre Mí</h2>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-4 mb-lg-0 order-lg-2">
+                        <div class="about-image-container">
+                            <div class="about-image">
+                                <img src="../public/img/yo.jpeg" alt="Nacor Ayala" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 order-lg-1">
+                        <div class="about-content">
+                            <h3>¡Hola! Soy Nacor</h3>
+                            <p class="lead">Soy un desarrollador GIS con experiencia en JavaScript, Node.js, Python y
+                                tecnologías web. Especializado en QGIS y GeoServer, desarrollo sistemas de información
+                                geográfica que ayudan a las organizaciones a tomar decisiones basadas en datos
+                                espaciales.</p>
+                            <div class="key-points">
+                                <div class="point stagger">
+                                    <i class="fas fa-map-marked-alt neon-icon"></i>
+                                    <div class="point-content">
+                                        <h4>Desarrollador GIS</h4>
+                                        <p>Especializado en sistemas de información geográfica</p>
+                                    </div>
+                                </div>
+                                <div class="point stagger">
+                                    <i class="fas fa-code neon-icon"></i>
+                                    <div class="point-content">
+                                        <h4>Desarrollo Web Moderno</h4>
+                                        <p>Creación de aplicaciones web interactivas</p>
+                                    </div>
+                                </div>
+                                <div class="point stagger">
+                                    <i class="fas fa-database neon-icon"></i>
+                                    <div class="point-content">
+                                        <h4>Gestión de Datos Espaciales</h4>
+                                        <p>Manejo eficiente de información geográfica</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             MAPAS
+             ============================ -->
+        <section id="mapas" class="animate-on-scroll">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="section-title">Visualización de Mapas</h2>
+                </div>
+                <p class="map-intro">Demostración interactiva de capacidades GIS — haz clic en el mapa para obtener
+                    coordenadas en tiempo real. Alterna entre la vista de calles y la vista satelital para explorar
+                    diferentes capas cartográficas.</p>
+                <div class="map-card">
+                    <div class="map-controls">
+                        <button type="button" class="map-toggle-btn active" id="osm-btn">
+                            <i class="fas fa-map me-1"></i> OpenStreetMap
+                        </button>
+                        <button type="button" class="map-toggle-btn" id="satellite-btn">
+                            <i class="fas fa-satellite me-1"></i> Vista Satelital
+                        </button>
+                    </div>
+                    <div id="map" class="map-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             SKILLS
+             ============================ -->
+        <section id="skills" class="animate-on-scroll">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Habilidades Técnicas</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="skill-item stagger" data-percent="90">
+                            <div class="skill-header">
+                                <span class="skill-name"><i class="fab fa-js-square" style="color:#f7df1e"></i>
+                                    JavaScript</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="85">
+                            <div class="skill-header">
+                                <span class="skill-name"><i class="fab fa-node-js" style="color:#68a063"></i>
+                                    Node.js</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="70">
+                            <div class="skill-header">
+                                <span class="skill-name"><i class="fab fa-python" style="color:#3776ab"></i>
+                                    Python</span>
+                                <span class="skill-level">Intermedio</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="85">
+                            <div class="skill-header">
+                                <span class="skill-name"><i class="fab fa-html5" style="color:#e34f26"></i> HTML /
+                                    CSS</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="skill-item stagger" data-percent="90">
+                            <div class="skill-header">
+                                <span class="skill-name"><img src="../public/img/QGIS_logo_minimal.png" alt="QGIS">
+                                    QGIS</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="85">
+                            <div class="skill-header">
+                                <span class="skill-name"><img src="../public/img/GeoServer_MARK.png" alt="GeoServer">
+                                    GeoServer</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="85">
+                            <div class="skill-header">
+                                <span class="skill-name"><img src="../public/img/postgis.png" alt="PostGIS">
+                                    PostGIS</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item stagger" data-percent="85">
+                            <div class="skill-header">
+                                <span class="skill-name"><i class="fas fa-layer-group" style="color:#00f2ff"></i>
+                                    OpenLayers</span>
+                                <span class="skill-level">Avanzado</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             PROJECTS
+             ============================ -->
+        <section id="projects" class="animate-on-scroll">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Mis Proyectos</h2>
+                </div>
+                <div class="row g-4 justify-content-center">
+
+                    <!-- Proyecto: GIS Cotel -->
+                    <div class="col-md-6 col-lg-4 stagger">
+                        <div class="project-card">
+                            <div class="project-img"><i class="fas fa-network-wired"></i></div>
+                            <div class="project-body">
+                                <h3>Sistema GIS Cotel</h3>
+                                <div class="badge-production">En Producción</div>
+                                <p>Sistema de información geográfica para la gestión de postes, empalmes y fibra óptica
+                                    con visualización en tiempo real.</p>
+                                <div class="project-chips">
+                                    <span class="chip">GeoServer</span><span class="chip">PostGIS</span><span
+                                        class="chip">OpenLayers</span>
+                                </div>
+                                <div class="project-role">Rol: Desarrollador GIS Full-Stack</div>
+                                <div class="project-links">
+                                    <button class="btn-outline-neon btn-sm" onclick="openLightbox('cotel')"><i
+                                            class="fas fa-images"></i> Ver Capturas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto: GIS ATT -->
+                    <div class="col-md-6 col-lg-4 stagger">
+                        <div class="project-card">
+                            <div class="project-img"><i class="fas fa-satellite"></i></div>
+                            <div class="project-body">
+                                <h3>Sistema GIS ATT</h3>
+                                <div class="badge-production">En Producción</div>
+                                <p>Sistema de información geográfica para el análisis espacial y monitoreo satelital en
+                                    tiempo real.</p>
+                                <div class="project-chips">
+                                    <span class="chip">GeoServer</span><span class="chip">PostGIS</span><span
+                                        class="chip">OpenLayers</span>
+                                </div>
+                                <div class="project-role">Rol: Desarrollador GIS Full-Stack</div>
+                                <div class="project-links">
+                                    <button class="btn-outline-neon btn-sm" onclick="openLightbox('ATT')"><i
+                                            class="fas fa-images"></i> Ver Capturas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto: Binglish -->
+                    <div class="col-md-6 col-lg-4 stagger">
+                        <div class="project-card">
+                            <div class="project-img"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="project-body">
+                                <h3>Sistema Académico Binglish</h3>
+                                <div class="badge-production">En Producción</div>
+                                <p>Sistema académico completo para el Centro de Idiomas Binglish. Gestión de
+                                    estudiantes, cursos, niveles, calificaciones y pagos.</p>
+                                <div class="project-chips">
+                                    <span class="chip">Python</span><span class="chip">PostgreSQL</span><span
+                                        class="chip">FastAPI</span>
+                                </div>
+                                <div class="project-role">Rol: Desarrollador Full-Stack</div>
+                                <div class="project-links">
+                                    <button class="btn-outline-neon btn-sm" onclick="openLightbox('binglish')"><i
+                                            class="fas fa-images"></i> Ver Capturas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Proyecto: Sedes -->
+                    <div class="col-md-6 col-lg-4 stagger">
+                        <div class="project-card">
+                            <div class="project-img"><i class="fas fa-hospital"></i></div>
+                            <div class="project-body">
+                                <h3>Sistema GIS SEDES</h3>
+                                <div class="badge-production">En Producción</div>
+                                <p>Sistema de información geográfica para la gestión y localización de sedes con capas
+                                    interactivas.</p>
+                                <div class="project-chips">
+                                    <span class="chip">NodeJs</span><span class="chip">PostgreSQL</span><span
+                                        class="chip">OpenLayers</span>
+                                </div>
+                                <div class="project-role">Rol: Desarrollador Full-Stack</div>
+                                <div class="project-links">
+                                    <button class="btn-outline-neon btn-sm" onclick="openLightbox('sedes')"><i
+                                            class="fas fa-images"></i> Ver Capturas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             CONTACT
+             ============================ -->
+        <section id="contact" class="animate-on-scroll">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Contáctame</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="contact-form-card">
+                            <form id="contact-form" action="https://formspree.io/f/mnnprpbr" method="POST" novalidate>
+                                <div class="form-floating-group">
+                                    <input type="text" id="cf-name" name="name" placeholder=" " required>
+                                    <label for="cf-name">Nombre completo</label>
+                                </div>
+                                <div class="form-floating-group">
+                                    <input type="email" id="cf-email" name="_replyto" placeholder=" " required>
+                                    <label for="cf-email">Correo electrónico</label>
+                                </div>
+                                <div class="form-floating-group">
+                                    <input type="text" id="cf-subject" name="subject" placeholder=" ">
+                                    <label for="cf-subject">Asunto <span class="optional-tag">(opcional)</span></label>
+                                </div>
+                                <div class="form-floating-group">
+                                    <textarea id="cf-message" name="message" rows="5" placeholder=" "
+                                        required></textarea>
+                                    <label for="cf-message">Tu mensaje</label>
+                                </div>
+                                <button type="submit" class="btn-neon btn-submit" id="submit-btn" style="width:100%">
+                                    <span class="btn-text">Enviar Mensaje</span>
+                                    <span class="spinner"></span>
+                                </button>
+                            </form>
+                            <div class="form-success" id="form-success">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>¡Mensaje enviado!</h4>
+                                <p>Gracias por contactarme. Te responderé lo antes posible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================
+         FOOTER
+         ============================ -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Nacor Ayala. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Volver arriba"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Lightbox Modal para todos los proyectos -->
+    <div class="lightbox-overlay" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Captura del proyecto">
+            <div class="lightbox-counter" id="lightbox-counter"></div>
+            <div class="lightbox-nav">
+                <button onclick="lightboxPrev()"><i class="fas fa-arrow-left me-2"></i>Anterior</button>
+                <button onclick="lightboxNext()">Siguiente <i class="fas fa-arrow-right ms-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================
+         SCRIPTS
+         ============================ -->
+    <!-- External Libraries -->
+    <script src="../public/libs/world/three.min.js"></script>
+    <script src="../public/libs/world/vanta.globe.min.js"></script>
+    <script src="../public/js/fant.js"></script>
+    <script src="../public/libs/boostrap/bootstrap.bundle.min.js"></script>
+    <script src="../public/libs/fontawesome/all.min.js"></script>
+    <script src="../public/lottie/lottie.min.js"></script>
+    <script src="../public/openlayers/ol.js"></script>
+
+    <!-- Portfolio Scripts -->
+    <script src="../public/js/main.js"></script>
+    <script src="../public/js/contact.js"></script>
+    <script src="../public/js/lightbox.js"></script>
+    <script src="../public/js/map.js"></script>
+</body>
+
+</html>

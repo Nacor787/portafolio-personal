@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../demos/Carto-LP/public/libs/sweetalert2/sweetalert2.min.css" />
+  <link rel="stylesheet" href="../demos/Carto-LP/public/libs/openlayers/ol.css" />
+
+  <link rel="stylesheet" href="../demos/Carto-LP/public/css/sidebar.css" />
+  <link rel="stylesheet" href="../demos/Carto-LP/public/css/estilo_mapa.css" />
+  <link rel="stylesheet" href="../demos/Carto-LP/public/css/perfil.css">
+  <link rel="stylesheet" href="../demos/Carto-LP/public/css/buscar_centro_salud.css" />
+  <link rel="stylesheet" href="../demos/Carto-LP/public/css/demo.css">
+  <title>Mapa La Paz</title>
+</head>
+
+<body>
+  <div id="map"></div>
+  <div id="layers-control" class="ol-control layers-control"></div>
+  <div id="leyenda"></div>
+
+  <nav class="sidebar">
+    <ul>
+      <li>
+        <a class="logo">
+          <div class="logo-image"></div>
+          <div class="user-info">
+            <h4 id="fullName">Nombre de usuario</h4>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="#" id="usuarios-link" aria-label="Usuarios">
+          <span class="icon"><ion-icon name="people-outline"></ion-icon></span>
+          <span class="text">Usuarios</span>
+        </a>
+      </li>
+      <li>
+        <a href="../views/profile-admin.html" aria-label="Profile">
+          <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+          <span class="text">Perfil</span>
+        </a>
+      </li>
+      <!-- <li>
+                <a href="#" aria-label="Notifications">
+                    <span class="icon"><ion-icon name="notifications-outline"></ion-icon></span>
+                    <span class="text">Notifications</span>
+                </a>
+            </li> -->
+      <!-- <li>
+                <a href="#" aria-label="Messages">
+                    <span class="icon"><ion-icon name="chatbox-outline"></ion-icon></span>
+                    <span class="text">Messages</span>
+                </a>
+            </li> -->
+      <!-- <li>
+                <a href="#" aria-label="Wallets">
+                    <span class="icon"><ion-icon name="wallet-outline"></ion-icon></span>
+                    <span class="text">Wallets</span>
+                </a>
+            </li> -->
+
+      <li>
+        <a id="info-btn" aria-label="Settings">
+          <span class="icon"><ion-icon name="information-circle-outline"></ion-icon></span>
+          <span class="text">Información</span>
+        </a>
+      </li>
+      <li>
+        <a id="filter-btn" aria-label="Filters">
+          <span class="icon"><ion-icon name="filter-outline"></ion-icon></span>
+          <span class="text">Filtros</span>
+        </a>
+      </li>
+      <li>
+        <a id="search-btn" aria-label="search">
+          <span class="icon"><ion-icon name="search-outline"></ion-icon></span>
+          <span class="text">Buscar</span>
+        </a>
+      </li>
+      <li>
+        <a id="ubicacion" aria-label="ubicacion">
+          <span class="icon"><ion-icon name="location-outline"></ion-icon></span>
+          <span class="text">Ubicación</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" id="logoutBtn" aria-label="Logout" onclick="closeTab()">
+          <span class="icon"><ion-icon name="log-out-outline"></ion-icon></span>
+          <span class="text">Cerrar Sesión</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Boton hamburguesa para el responsivo-->
+  <button class="mobile-menu-btn">
+    <ion-icon name="menu-outline" style="font-size: 24px;"></ion-icon>
+  </button>
+
+  <!-- Modal de Filtros -->
+  <div id="filterModal" class="modal filter-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Filtros de Búsqueda</h2>
+        <div id="radar-icon"></div>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <!-- Búsqueda Global -->
+        <div class="buscar-global-filter">
+          <input type="text" id="searchGlobal" placeholder="Buscar en todos los filtros..." autocomplete="off" />
+          <div class="search-results-Global"></div>
+        </div>
+
+        <!-- Grupos de Filtros -->
+        <div class="filter-groups-container">
+          <div class="filter-group">
+            <label>Red:</label>
+            <div class="checkbox-container" id="red-container">
+              <!-- Los checkboxes se generarán dinámicamente aquí -->
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Municipio:</label>
+            <div class="checkbox-container" id="municipio-container">
+              <!-- Los checkboxes se generarán dinámicamente aquí -->
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Nivel:</label>
+            <div class="checkbox-container" id="nivel-container">
+              <!-- Los checkboxes se generarán dinámicamente aquí -->
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Subsector:</label>
+            <div class="checkbox-container" id="subsector-container">
+              <!-- Los checkboxes se generarán dinámicamente aquí -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="reset-filters" class="filter-button">
+            Restablecer
+          </button>
+          <button id="apply-filters" class="filter-button">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Búsqueda -->
+  <div id="searchModal" class="modal search-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h2>Buscar por Nombre</h2>
+          <div id="buscar-icon"></div>
+        </div>
+        <span class="close-search">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="search-group">
+          <input type="text" id="searchInput" placeholder="Ingrese el nombre a buscar..." autocomplete="off" />
+          <div id="searchResults" class="search-results"></div>
+          <div class="search-example">
+            <span>Por ejemplo: "Centro de salud A"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script src="../demos/Carto-LP/public/libs/sweetalert2/sweetalert2.all.min.js"></script>
+
+  <script src="../demos/Carto-LP/public/libs/sweetalert2/sweetalert2.all.min.js"></script>
+  <script src="../demos/Carto-LP/public/libs/openlayers/ol.js"></script>
+  <script src="../demos/Carto-LP/public/libs/fontawesome/all.min.js"></script>
+  <script src="../demos/Carto-LP/public/libs/lottie/lottie.min.js"></script>
+  <script>
+    const buscar = lottie.loadAnimation({
+      container: document.getElementById("buscar-icon"),
+      renderer: "svg",
+      loop: true,
+      autoplay: true,
+      path: "../demos/Carto-LP/public/libs/lottie/icons/buscar.json",
+    });
+  </script>
+
+  <script>
+    const radar = lottie.loadAnimation({
+      container: document.getElementById("radar-icon"),
+      renderer: "svg",
+      loop: true,
+      autoplay: true,
+      path: "../demos/Carto-LP/public/libs/lottie/icons/radar.json",
+    });
+  </script>
+
+  <script src="../demos/Carto-LP/public/js/demo.js"></script>
+  <script src="../demos/Carto-LP/public/js/map2.js"></script>
+  <script src="../demos/Carto-LP/public/js/sidebar.js"></script>
+  <script src="../demos/Carto-LP/public/js/filters.js"></script>
+  <script src="../demos/Carto-LP/public/js/search.js"></script>
+  <script src="../demos/Carto-LP/public/js/global-search.js"></script>
+  <script src="../demos/Carto-LP/public/js/ubic.js"></script>
+  <script src="../demos/webgis/login_gis/js/cerrar.js"></script>
+
+</body>
+
+</html>

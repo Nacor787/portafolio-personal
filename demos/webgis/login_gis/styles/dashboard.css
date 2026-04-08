@@ -1,0 +1,54 @@
+/* Estilos para el título */
+#title {
+    background-color: #007bff; /* Color de fondo corporativo */
+    color: #fff; /* Color de texto blanco */
+    padding: 0.75rem 1rem; /* Espaciado interior */
+    border-radius: 0.5rem; /* Esquinas redondeadas */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Sombra para profundidad */
+    display: inline-block; /* Mantener como bloque en línea */
+    max-width: 200px; /* Ancho máximo */
+}
+
+#title h5 {
+    margin: 0; /* Sin margen */
+    font-size: 1.25rem; /* Aumentado para mejor legibilidad */
+    font-weight: 700; /* Peso de fuente más fuerte */
+}
+
+/* Estilos para la sección de usuario */
+.dashboard {
+    background-color: #f8f9fa; /* Color de fondo claro */
+    padding: 0.5rem; /* Espaciado interior incrementado */
+    border-radius: 0.5rem; /* Esquinas redondeadas */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Sombra para profundidad */
+    display: flex; /* Usar flex para un mejor alineamiento */
+    align-items: center; /* Alinear verticalmente */
+    max-width: 500px; /* Ancho máximo */
+    margin-bottom: 1rem; /* Espaciado inferior para separación */
+}
+
+.dashboard .fa-user-circle {
+    color: #007bff; /* Color de icono */
+    font-size: 2rem; /* Tamaño del icono aumentado */
+    margin-right: 1rem; /* Espaciado a la derecha */
+}
+
+.user-details {
+    display: flex; /* Usar flex para mejor alineamiento */
+    flex-direction: column; /* Dirección de columna */
+}
+
+.user-details p {
+    margin: 0; /* Sin margen */
+    font-size: 0.9rem; /* Tamaño de fuente levemente aumentado */
+}
+
+.user-details #user-name {
+    font-weight: 700; /* Peso de fuente más fuerte para el nombre */
+    color: #343a40; /* Color de texto para mejor contraste */
+}
+
+.user-details #user-type {
+    color: #6c757d; /* Color de texto para tipo de usuario */
+    font-size: 0.85rem; /* Tamaño de fuente más pequeño */
+}

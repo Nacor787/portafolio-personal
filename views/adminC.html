@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<head>
+
+  <title>Mapa con OpenLayers y GeoServer</title>
+  
+  <link rel="stylesheet" href="../demos/webgis/estilos generales/botones.css?v=1.0.1" />
+  <link rel="stylesheet" href="../demos/webgis/login_gis/styles/sidebar.css?v=1.0.4" />
+  <link rel="stylesheet" href="../demos/webgis/login_gis/styles/estilo_zoom.css?v=1.0.3" />
+  <link rel="stylesheet" href="../demos/webgis/login_gis/styles/boton_buscar.css" />
+
+  <link rel="stylesheet" href="../demos/webgis/login_gis/styles/enlace_video.css" />
+
+  <link rel="stylesheet" href="../demos/webgis/libs/bootstrap.min.css?v=1.0" />
+
+
+  <script src="../demos/webgis/login_gis/jquery/jquery-3.5.1.min.js?v=1.0.2"></script>
+
+
+  <script src="../demos/webgis/login_gis/popper/popper.min.js?v=1.0.2"></script>
+
+
+  <script src="../demos/webgis/libs/bootstrap.min.js?v=1.0.2"></script>
+
+
+  <link rel="stylesheet" href="../demos/webgis/libs/jquery-ui-1.12.1/jquery-ui.css?v=1.0.1" />
+  <script src="../demos/webgis/libs/jquery-ui-1.12.1/jquery-ui.js?v=1.0.2"></script>
+
+
+  <link rel="stylesheet" href="../demos/webgis/libs/v10.1.0-site/theme/ol.css?v=1.0.1" type="text/css" />
+  <link rel="stylesheet" href="../demos/webgis/libs/v10.1.0-site/theme/site.css?v=1.0.1" type="text/css" />
+  <link rel="stylesheet" href="../demos/webgis/libs/ol-layerswitcher/dist/ol-layerswitcher.css?v=1.0.2" />
+
+
+  <link rel="stylesheet" href="../demos/webgis/login_gis/styles/dashboard.css?v=1.0.2" />
+
+  <script src="../demos/webgis/login_gis/fontawesome/all.min.js?v=1.0"></script>
+
+
+  <script src="../demos/webgis/login_gis/js/proj4.js?v=1.0.2"></script>
+  <script src="../demos/webgis/libs/v10.1.0-package/dist/ol.js?v=1.0.2"></script>
+  <script src="../demos/webgis/libs/ol-layerswitcher/dist/ol-layerswitcher.js?v=1.0.2"></script>
+  <script src="../demos/webgis/login_gis/swall/sweetalert2@11.js?v=1.0.2"></script>
+
+
+  <style>
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      /* Oculta las barras de desplazamiento */
+    }
+
+    #map {
+      width: 100%;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      transition: height 0.3s ease;
+    }
+
+
+    #map:hover {
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+
+    @media (max-width: 768px) {
+      #map {
+        height: calc(100vh - 50px);
+
+      }
+    }
+
+    @media (max-width: 480px) {
+      #map {
+        height: calc(100vh - 40px);
+
+      }
+    }
+
+    #wms_layers_btn {
+      position: absolute;
+      z-index: 500;
+      margin-left: 15px;
+      top: 2%;
+      left: 50%;
+      border: 2px solid white;
+      border-radius: 4px;
+      background-color: #17a2b8;
+      color: white;
+    }
+
+    #wms_layers_btn {
+      position: absolute;
+      z-index: 500;
+      margin-left: 15px;
+      top: 30%;
+      left: -4%;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background-color: #17a2b8;
+      color: white;
+      font-size: 16px;
+      font-weight: 400;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #wms_layers_btn:hover {
+      background-color: #138496;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    #wms_layers_btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      #wms_layers_btn {
+        padding: 8px 16px;
+        font-size: 14px;
+        border-radius: 20px;
+        left: -5px;
+        top: 32%;
+      }
+    }
+
+
+    @media (max-width: 480px) {
+      #wms_layers_btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 15px;
+        left: 0;
+        top: 25%;
+      }
+    }
+
+    #data {
+      width: 60%;
+    }
+
+    #table_data {
+      position: absolute;
+      bottom: 0%;
+      overflow: scroll;
+      left: 20%;
+      right: 0%;
+      height: 0%;
+      border: 0px solid #4caf50;
+    }
+
+    #table {
+      white-space: nowrap;
+      grid-template-areas: "head-fixed" "body-scrollable";
+    }
+
+    #showData {
+      overflow: auto;
+      width: 100%;
+    }
+
+    #table th {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      background-color: #f57003;
+      color: white;
+      z-index: 1;
+      padding: 15px;
+      /* Espacio interno en encabezados */
+      text-align: left;
+      /* Alineación del texto */
+      border-bottom: 2px solid #fff;
+      /* Línea inferior para separación */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      /* Sombra sutil debajo del encabezado */
+    }
+
+    #table_wms_layers {
+      white-space: nowrap;
+      /* Evita el ajuste de línea en celdas de tabla */
+      font-family: "Arial", sans-serif;
+      /* Cambia la fuente de la tabla */
+      font-size: 14px;
+      /* Tamaño de fuente de la tabla */
+      border-collapse: collapse;
+      /* Colapsa los bordes de las celdas */
+    }
+
+    /* Encabezados de la tabla */
+    #table_wms_layers th {
+      position: -webkit-sticky;
+      /* Para Safari */
+      position: sticky;
+      top: 0;
+      background-color: #007bff;
+      /* Color de fondo Bootstrap (Primary) */
+      color: white;
+      /* Color del texto */
+      z-index: 1;
+      padding: 0.75rem;
+      /* Padding usando rems de Bootstrap */
+      text-align: left;
+      border-bottom: 2px solid white;
+      /* Borde inferior */
+    }
+
+    /* Filas de la tabla */
+    #table_wms_layers td {
+      padding: 0.5rem;
+      /* Ajusta el padding para las celdas */
+      border-bottom: 1px solid #dee2e6;
+      /* Bordes según estilo Bootstrap */
+    }
+
+    /* Contenedor para la tabla con altura fija */
+    .table-container {
+      max-height: 400px;
+      /* Ajusta según tus necesidades */
+      overflow-y: auto;
+      /* Permitir desplazamiento vertical */
+    }
+
+    /* Responsividad para pantallas pequeñas */
+    @media (max-width: 768px) {
+      .table-container {
+        max-height: 300px;
+        /* Ajustar altura en pantallas pequeñas */
+      }
+    }
+
+    /* Estilos generales para el botón de "Clear" */
+    #clear_btn {
+      position: absolute;
+      z-index: 500;
+      margin-left: 15px;
+      top: 38%;
+      /* Posición del botón */
+      left: -4%;
+      padding: 10px 20px;
+      /* Espaciado interno del botón */
+      border: none;
+      /* Sin borde, se agrega sombra en su lugar */
+      border-radius: 25px;
+      /* Bordes redondeados más pronunciados */
+      background-color: #dc3545;
+      /* Color de fondo del botón (rojo) */
+      color: white;
+      /* Color del texto */
+      font-size: 16px;
+      /* Tamaño de fuente */
+      font-weight: 600;
+      /* Grosor de fuente */
+      text-align: center;
+      /* Centrar texto */
+      cursor: pointer;
+      /* Cambia el cursor al pasar por encima */
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      /* Transiciones suaves */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      /* Sombra del botón */
+    }
+
+    /* Efecto de hover */
+    #clear_btn:hover {
+      background-color: #c82333;
+      /* Color más oscuro al hacer hover */
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      /* Sombra más pronunciada al hacer hover */
+    }
+
+    /* Efecto de clic */
+    #clear_btn:active {
+      transform: translateY(2px);
+      /* Desplazamiento al presionar */
+      box-shadow: 0 2px 4px rgba(245, 243, 243, 0.2);
+      /* Sombra más ligera al hacer clic */
+    }
+
+    /* Media query para dispositivos móviles */
+    @media (max-width: 768px) {
+      #clear_btn {
+        padding: 8px 16px;
+        /* Reduce el padding en móviles */
+        font-size: 14px;
+        /* Tamaño de fuente más pequeño */
+        border-radius: 20px;
+        /* Ajuste de bordes redondeados */
+        left: -5px;
+        /* Ajusta la posición en móviles */
+        top: 42%;
+      }
+    }
+
+    /* Media query para dispositivos pequeños */
+    @media (max-width: 480px) {
+      #clear_btn {
+        padding: 6px 12px;
+        /* Reduce aún más el padding en móviles más pequeños */
+        font-size: 12px;
+        /* Tamaño de fuente más pequeño */
+        border-radius: 15px;
+        /* Ajuste de bordes redondeados */
+        left: 0;
+        /* Ajuste de posición en móviles más pequeños */
+        top: 31%;
+        /* Posición vertical ajustada */
+      }
+    }
+
+    .ol-mouse-position {
+      top: 97%;
+      right: 20%;
+      position: absolute;
+      font-weight: bold;
+    }
+
+    .layer-switcher.shown {
+      max-height: 465px;
+    }
+
+    #query_tab {
+      position: absolute;
+      padding: 0.5% 0%;
+      top: 4%;
+      height: 58%;
+      overflow: scroll;
+      width: 20%;
+      left: 0%;
+    }
+
+    #query_tab {
+      position: absolute;
+      padding: 0.5% 0%;
+      top: 4%;
+      height: 58%;
+      overflow: scroll;
+      width: 20%;
+      left: 0%;
+    }
+
+    .tab-content {
+      position: relative;
+      top: 1%;
+      width: 85%;
+      height: 85%;
+      /*/overflow: scroll;
+   // border: 1px solid blue;*/
+    }
+
+    /* Estilos del overlay */
+    .overlay {
+      position: absolute;
+      bottom: 60px;
+      left: 84%;
+      width: 15%;
+      max-width: 90%;
+      max-height: 40vh;
+      /* Altura máxima del overlay */
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      overflow-y: auto;
+      /* Permitir scroll en el eje Y */
+      font-size: 14px;
+      font-weight: bold;
+      padding: 15px;
+      z-index: 1000;
+      display: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      scrollbar-color: #007bff lightblue;
+      box-sizing: border-box;
+    }
+
+    /* Mostrar el overlay cuando tenga la clase 'show' */
+    .overlay.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón flotante para mostrar el overlay */
+    .overlay-toggle-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 84%;
+      z-index: 1050;
+      font-size: 16px;
+      padding: 10px;
+    }
+
+    /* Media queries para pantallas de tablets */
+    @media (max-width: 768px) {
+      .overlay {
+        left: 65%;
+        width: 40%;
+        /* Ajuste el ancho */
+        padding: 10px;
+        transform: translateX(-50%);
+        /* Centrar horizontalmente */
+        max-height: 40vh;
+        /* Mayor altura en pantallas pequeñas */
+        overflow-y: auto;
+        /* Permitir scroll si el contenido excede la altura máxima */
+      }
+
+      .overlay-toggle-btn {
+        left: 70%;
+        transform: translateX(-50%);
+        font-size: 12px;
+      }
+    }
+
+    /* Media queries para pantallas de móviles */
+    @media (max-width: 480px) {
+      .overlay {
+        left: 60%;
+        width: 39%;
+        /* Ajusta el ancho para móviles */
+        padding: 8px;
+        transform: translateX(-50%);
+        max-height: 40vh;
+        /* Más alto en móviles */
+        overflow-y: auto;
+        /* Permitir scroll si el contenido excede la altura máxima */
+        font-size: 13px;
+      }
+
+      .overlay-toggle-btn {
+        left: 70%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+
+    .ol-popup {
+      position: absolute;
+      background-color: white;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #cccccc;
+      max-width: 90%;
+      /* Cambiado a porcentaje para responsividad */
+      width: auto;
+      /* Cambiado a auto para que se ajuste al contenido */
+      overflow: auto;
+      scrollbar-color: #007bff lightblue;
+      box-sizing: border-box;
+      /* Incluye padding y borde en el tamaño total */
+    }
+
+    .ol-popup:before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      margin-left: -10px;
+      border-width: 10px;
+      border-style: solid;
+      border-color: transparent transparent white transparent;
+    }
+
+    .ol-popup table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ol-popup th,
+    .ol-popup td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    .ol-popup th {
+      background-color: #f4f4f4;
+    }
+
+    .ol-popup-closer {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      border-radius: 3px;
+      text-align: center;
+      line-height: 20px;
+      width: 25px;
+      /* Aumentar el tamaño para facilitar el toque en dispositivos móviles */
+      height: 25px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 50%;
+      display: inline-flex;
+    }
+
+    .ol-popup-closer:before {
+      content: "X";
+      font-size: 14px;
+      color: #bb0c0c;
+      font-family: Arial, sans-serif;
+      text-decoration: none;
+    }
+
+    .ol-popup-closer:hover {
+      background-color: rgba(255, 255, 255, 1);
+      transform: scale(1.1);
+      text-decoration: none;
+    }
+
+    #popup {
+      position: absolute;
+      background-color: white;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #cccccc;
+      max-width: 90vw;
+      /* Ancho máximo ajustado para pantallas pequeñas */
+      max-height: 80vh;
+      /* Altura máxima ajustada */
+      overflow: auto;
+      box-sizing: border-box;
+      /* Incluye padding y borde en el tamaño total */
+    }
+
+    #popup-content {
+      overflow-y: auto;
+    }
+
+    /* Media Query para dispositivos más pequeños */
+    @media (max-width: 768px) {
+
+      .ol-popup,
+      #popup {
+        padding: 10px;
+        /* Ajusta el padding en pantallas pequeñas */
+        max-width: 95%;
+        /* Aumenta el ancho máximo en pantallas más pequeñas */
+        width: auto;
+        /* Asegura que el ancho sea automático */
+      }
+
+      .ol-popup-closer {
+        width: 25px;
+        /* Ajusta el tamaño del botón de cerrar */
+        height: 25px;
+        /* Ajusta el tamaño del botón de cerrar */
+      }
+
+      .ol-popup-closer:before {
+        font-size: 16px;
+        /* Aumenta el tamaño de la 'X' */
+      }
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid #dddddd;
+    }
+
+    .data-table th {
+      background-color: #f4f4f4;
+    }
+
+    .edit-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .edit-table th,
+    .edit-table td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid #dddddd;
+    }
+
+    .edit-table th {
+      background-color: #e9ecef;
+    }
+
+    input.form-control {
+      width: 100%;
+      /* Asegura que los campos de entrada ocupen todo el ancho disponible */
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 0;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+    }
+
+    .btn {
+      margin-top: 10px;
+    }
+
+    .modal-header .close {
+      margin-top: -10px;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      #popup {
+        max-width: 95vw;
+        /* Ajusta el ancho para pantallas muy pequeñas */
+        max-height: 70vh;
+        /* Ajusta la altura para pantallas muy pequeñas */
+      }
+
+      .data-table th,
+      .data-table td,
+      .edit-table th,
+      .edit-table td {
+        font-size: 14px;
+        /* Ajusta el tamaño de fuente para pantallas pequeñas */
+      }
+    }
+
+    #measure {
+      position: absolute;
+      z-index: 500;
+      margin-left: 5px;
+      top: 48%;
+      left: -1%;
+    }
+
+    /* Responsivo para tablets */
+    @media (max-width: 768px) {
+      #measure {
+        font-size: 0.9rem;
+        /* Ajusta tamaño de fuente */
+        padding: 8px 16px;
+        /* Ajusta padding */
+        top: 50%;
+        /* Ajusta posición vertical */
+        left: -7%;
+        /* Ajusta posición horizontal */
+      }
+    }
+
+    /* Responsivo para móviles */
+    @media (max-width: 480px) {
+      #measure {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        top: 40%;
+        left: -5%;
+        /* Más ajuste horizontal para pantalla pequeña */
+      }
+    }
+
+    #getinfo {
+      position: absolute;
+      z-index: 500;
+      margin-left: 5px;
+      top: 53%;
+      left: -7%;
+    }
+
+    /* Responsivo para tablets */
+    @media (max-width: 768px) {
+      #getinfo {
+        font-size: 1rem;
+        /* Ajusta tamaño de fuente */
+        padding: 8px 16px;
+        /* Ajusta padding */
+        top: 56%;
+        /* Ajusta posición vertical */
+        left: -7%;
+        /* Ajusta posición horizontal */
+      }
+    }
+
+    /* Responsivo para móviles */
+    @media (max-width: 480px) {
+      #getinfo {
+        font-size: 0.5rem;
+        padding: 6px 12px;
+        top: 45%;
+        left: -7%;
+        /* Más ajuste horizontal para pantalla pequeña */
+      }
+    }
+
+    .input-group {
+      position: absolute;
+      z-index: 500;
+      margin-left: 5px;
+      top: 84%;
+      left: -1%;
+    }
+
+    .input-group .form-control {
+      height: 40px;
+      /* Altura del input */
+      border: 1px solid #ced4da;
+      /* Borde gris */
+      border-radius: 0.25rem 0 0 0.25rem;
+      /* Bordes redondeados, solo a la izquierda */
+      font-size: 1em;
+      /* Tamaño de fuente */
+    }
+
+    .input-group .btn-custom {
+      height: 40px;
+      /* Asegura que el botón tenga la misma altura que el input */
+      background-color: #007bff;
+      /* Color más oscuro al hacer hover */
+      cursor: pointer;
+      /* Cambia el cursor al pasar por encima */
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      /* Transiciones suaves */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      /* Sombra del botón */
+      font-size: 1em;
+      /* Tamaño de fuente */
+      left: -5%;
+      top: -20%;
+    }
+
+    .input-group .btn-custom:hover {
+      background-color: #218838;
+      /* Color más oscuro al pasar el ratón */
+    }
+
+    .results-container {
+      border: 1px solid #ced4da;
+      /* Borde de la lista */
+      border-radius: 0.25rem;
+      /* Bordes redondeados */
+      margin-top: 5px;
+      /* Espaciado superior */
+      max-height: 200px;
+      /* Altura máxima para el contenedor */
+      overflow-y: auto;
+      /* Scroll vertical si hay muchos resultados */
+      display: none;
+      /* Ocultar por defecto */
+    }
+
+    .results-container div {
+      padding: 10px;
+      /* Espaciado interno */
+      cursor: pointer;
+      /* Cambiar cursor al pasar sobre el elemento */
+    }
+
+    .results-container div:hover {
+      background-color: #f8f9fa;
+      /* Color de fondo al pasar el ratón */
+    }
+
+    .tooltip {
+      position: relative;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 4px;
+      color: white;
+      padding: 4px 8px;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+
+    .tooltip-measure {
+      opacity: 1;
+      font-weight: bold;
+    }
+
+    .tooltip-static {
+      background-color: #ffcc33;
+      color: black;
+      border: 1px solid white;
+    }
+
+    .tooltip-measure:before,
+    .tooltip-static:before {
+      border-top: 6px solid rgba(0, 0, 0, 0.5);
+      border-right: 6px solid transparent;
+      border-left: 6px solid transparent;
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      margin-left: -7px;
+      left: 50%;
+    }
+
+    .tooltip-static:before {
+      border-top-color: #ffcc33;
+    }
+  </style>
+
+  <style>
+    /* Estilos generales para el botón personalizado */
+    .btn-custom {
+      position: absolute;
+      z-index: 500;
+      margin-left: 5px;
+      top: 22%;
+      /* Posición vertical */
+      left: 0%;
+      /* Posición horizontal */
+      padding: 10px 20px;
+      /* Espaciado interno del botón */
+      border: none;
+      /* Sin borde */
+      border-radius: 25px;
+      /* Bordes redondeados más pronunciados */
+      background-color: #007bff;
+      /* Color azul */
+      color: white;
+      /* Color del texto */
+      font-size: 16px;
+      /* Tamaño de fuente */
+      font-weight: 600;
+      /* Grosor de fuente */
+      cursor: pointer;
+      /* Cambia el cursor al pasar por encima */
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      /* Transiciones suaves */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      /* Sombra del botón */
+    }
+
+    /* Efecto de hover */
+    .btn-custom:hover {
+      background-color: #ff8819;
+      /* Color azul más oscuro al pasar el ratón */
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      /* Sombra más pronunciada al hacer hover */
+    }
+
+    /* Efecto de clic */
+    .btn-custom:active {
+      transform: translateY(2px);
+      /* Desplazamiento al presionar */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      /* Sombra más ligera al hacer clic */
+    }
+
+    /* Media query para dispositivos móviles */
+    @media (max-width: 768px) {
+      .btn-custom {
+        padding: 8px 16px;
+        /* Reduce el padding en móviles */
+        font-size: 14px;
+        /* Tamaño de fuente más pequeño */
+        border-radius: 20px;
+        /* Ajuste de bordes redondeados */
+        left: 5px;
+        /* Ajuste de posición en móviles */
+        top: 25%;
+      }
+    }
+
+    /* Media query para dispositivos pequeños */
+    @media (max-width: 480px) {
+      .btn-custom {
+        padding: 6px 12px;
+        /* Reduce el padding en móviles más pequeños */
+        font-size: 12px;
+        /* Tamaño de fuente más pequeño */
+        border-radius: 15px;
+        /* Ajuste de bordes redondeados */
+        left: 10px;
+        /* Ajuste de posición en móviles más pequeños */
+        top: 19%;
+        /* Posición vertical ajustada */
+      }
+    }
+
+    /* Estilos para el contenedor del título SGPC */
+    .header-container {
+      display: flex;
+      /* Flexbox para alinear el contenido */
+      align-items: center;
+      /* Centrar verticalmente el contenido */
+      justify-content: center;
+      /* Centrar horizontalmente el contenido */
+      padding: 20px;
+      /* Espaciado interno para el contenedor */
+    }
+
+    /* Estilos para el título */
+    .header-title {
+      font-weight: bold;
+      /* Negrita */
+      margin: 0;
+      /* Eliminar márgenes */
+      color: #fd8616;
+      /* Color del texto */
+      font-size: 28px;
+      /* Tamaño de fuente más grande */
+      text-transform: uppercase;
+      /* Texto en mayúsculas */
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+      /* Sombra de texto más pronunciada */
+      letter-spacing: 1px;
+      /* Espaciado entre letras */
+      transition: color 0.3s ease;
+      /* Transición suave para el color */
+    }
+
+    /* Efecto al pasar el mouse sobre el título */
+    .header-title:hover {
+      color: #e7e5e4;
+      /* Cambiar color al pasar el mouse */
+    }
+
+    /* Responsivo para tablets */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 15px;
+        /* Reducir padding */
+      }
+
+      .header-title {
+        font-size: 1.8rem;
+        /* Ajustar tamaño de fuente */
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        /* Reducir sombra de texto */
+      }
+    }
+
+    /* Responsivo para móviles */
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 10px;
+      }
+
+      .header-title {
+        font-size: 1.5rem;
+        letter-spacing: 0.5px;
+        /* Reducir espaciado entre letras */
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        /* Reducir sombra de texto */
+      }
+    }
+  </style>
+
+  <style>
+    /* Estilos generales para el contenedor del formulario */
+    #form {
+      padding: 1rem;
+      /* Espaciado interno */
+      position: relative;
+      /* Para usar top */
+      top: 36%;
+      /* Ajusta la posición vertical según lo desees */
+    }
+
+    /* Estilo para los selects */
+    .form-select {
+      width: 100%;
+      /* Asegura que el select ocupe todo el ancho */
+      padding: 0.4rem;
+      /* Espaciado interno */
+      margin-bottom: 1rem;
+      /* Espaciado entre selects */
+      border: 1px solid #ced4da;
+      /* Borde suave */
+      border-radius: 0.25rem;
+      /* Bordes redondeados */
+      font-size: 1rem;
+      /* Tamaño de fuente */
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      /* Transición suave */
+    }
+
+    /* Efecto al enfocar (focus) */
+    .form-select:focus {
+      border-color: #007bff;
+      /* Color de borde al enfocar */
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      /* Sombra al enfocar */
+    }
+
+    /* Estilos para las opciones dentro del select */
+    .form-select option {
+      padding: 0.5rem;
+      /* Espaciado interno para las opciones */
+    }
+
+    /* Para mejorar la legibilidad de los selects */
+    .form-select:disabled {
+      background-color: transparent;
+      /* Sin fondo para selects deshabilitados */
+      opacity: 1;
+      /* Evitar transparencia */
+    }
+
+    #outer-table-container {
+      display: none;
+      /* Oculta el contenedor de la tabla al cargar la página */
+      max-width: 1000px;
+      /* Ancho máximo del contenedor */
+      max-height: 1000px;
+      /* Altura máxima del contenedor de la tabla */
+      position: fixed;
+      /* Cambia a fixed para que se mantenga en la vista */
+      bottom: 2px;
+      /* Distancia desde la parte inferior */
+      left: 50%;
+      /* Posiciona el contenedor desde el lado izquierdo */
+      transform: translateX(-50%);
+      /* Centra el contenedor horizontalmente */
+      scrollbar-color: #007bff lightblue;
+      /* Color del scrollbar */
+    }
+
+    .table-responsive {
+      margin: 0;
+      /* Eliminar márgenes para que la tabla llene el contenedor */
+    }
+
+    #table-header th {
+      background-color: #f1f1f1;
+      /* Fondo claro para los encabezados */
+      color: #212529;
+      /* Texto negro */
+      font-weight: bold;
+      /* Negrita para un mejor contraste */
+      text-align: center;
+      /* Centrar texto en los encabezados */
+    }
+
+    .card-header {
+      cursor: move;
+      /* Cambiar el cursor para indicar que se puede mover */
+      background-color: #007bff;
+      /* Fondo azul claro para el encabezado */
+      color: white;
+      /* Texto blanco para el encabezado */
+      text-align: center;
+      /* Centrar texto en el encabezado */
+    }
+
+    .close {
+      font-size: 2rem;
+      color: #ffffff;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Estilo para resaltar la fila seleccionada */
+    .highlighted {
+      background-color: #ffeb3b;
+      /* Amarillo claro */
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Botón de abrir -->
+  <button class="openbtn btn btn-primary" onclick="toggleNav()">
+    &#9776;
+  </button>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <div class="header-container text-center">
+      <h5 class="header-title">SGPC COTEL</h5>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <!-- Sección de usuario -->
+      <div id="dashboard-user-info" class="dashboard d-flex align-items-center mr-3">
+        <i class="fas fa-user-circle fa-3x mr-2" style="color: #007bff"></i>
+        <div class="user-details">
+          <p id="user-name" class="mb-0">Nombre del Usuario</p>
+          <p id="user-type" class="mb-0">Tipo de Usuario</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de botones -->
+    <div class="d-flex flex-column p-3">
+      <button class="btn btn-custom mb-2" id="crud_users_btn" onclick="window.location.href='#'">
+        <i class="fas fa-users"></i> Gestión de Usuarios
+      </button>
+
+      <button class="btn btn-info mr-2" onclick="wms_layers()" id="wms_layers_btn">
+        <i class="fas fa-layer-group"></i> Capas WMS disponibles
+      </button>
+
+      <button class="btn btn-danger mr-2" id="clear_btn">
+        <i class="fas fa-broom"></i> Limpiar mediciones
+      </button>
+    </div>
+
+    <!-- Sección de selects -->
+    <form id="getinfo" class="p-3">
+      <div class="form-group">
+        <select id="getinfotype" class="form-control">
+          <option value="select" disabled selected>
+            Seleccionar Información
+          </option>
+          <option value="activate_getinfo">Activar Información</option>
+          <option value="deactivate_getinfo">Deactivar Información</option>
+        </select>
+      </div>
+    </form>
+
+    <form id="measure">
+      <div class="form-group">
+        <select id="measuretype" class="form-control">
+          <option value="select" disabled selected>
+            Seleccionar Medición
+          </option>
+          <option value="length">Longitud (cadena de líneas)</option>
+          <option value="area">Área (Polígono)</option>
+          <option value="">Desactivar Medición</option>
+        </select>
+      </div>
+    </form>
+
+    <!-- Botón de búsqueda -->
+    <button type="button" class="btn btn-success btn-buscar" onclick="mostrarFormulario()">
+      <i class="fas fa-search"></i> Buscar
+    </button>
+
+
+    <!-- Botón de cerrar sesión -->
+    <div class="logout-container">
+      <a href="#" id="logout-btn" class="btn btn-secondary" onclick="closeTab()">
+        <i class="fa fa-sign-out" aria-hidden="true"></i>Cerrar Sesión
+      </a>
+    </div>
+  </div>
+
+  <script src="../demos/webgis/login_gis/js/sidebar.js?v=1.0.2"></script>
+
+  <script src="../demos/webgis/login_gis/js/mediciones.js?v=1.0"></script>
+
+  <script src="../demos/webgis/login_gis/js/buscar.js"></script>
+
+  <script src="../demos/webgis/login_gis/js/cerrar.js"></script>
+
+  <div id="map" class="map"></div>
+
+  <div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+    <div id="popup-content">
+
+    </div>
+  </div>
+
+
+  <div id="legend-overlay" class="overlay">
+    <div id="overlay">
+
+    </div>
+  </div>
+
+
+  <button id="toggle-legend-overlay-btn" class="btn btn-success overlay-toggle-btn">
+    <i class="fas fa-eye"></i> Mostrar Leyenda
+  </button>
+
+
+  <div id="table_data" class="container mt-4"></div>
+  <div id="wms_layers_window" title="Capas WMS disponibles" style="display: none"></div>
+  <table id="table_wms_layers" class="table table-bordered table-sm"></table>
+
+
+  <div id="outer-table-container" class="container"
+    style="max-width: 1000px; margin: auto; position: absolute; display: none">
+    <div class="card mt-4">
+      <div class="card-header text-center position-relative">
+        <h5 class="mb-0">Resultados de la Consulta</h5>
+
+
+        <button type="button" id="close-table-btn" class="close" aria-label="Close"
+          style="position: absolute; top: 10px; right: 15px">
+          &times;
+        </button>
+      </div>
+      <div class="card-body">
+        <div id="table-container" class="table-responsive" style="max-height: 200px; overflow-y: auto">
+          <table class="table table-hover table-bordered" id="table">
+            <thead id="table-header" class="thead-light">
+
+            </thead>
+            <tbody>
+  
+            </tbody>
+          </table>
+        </div>
+
+        <nav>
+          <ul class="pagination justify-content-center" id="pagination">
+
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="formularioDetalles" style="position: relative">
+
+    <button type="button" id="close-form-btn" class="btn-close" aria-label="Close" onclick="ocultarFormulario()">
+      &times;
+    </button>
+
+    <h3>Búsqueda por filtro</h3>
+    <form id="searchForm">
+
+      <label for="layer">Capa:</label>
+      <select id="layer" class="form-select">
+        <option value="" disabled selected>Selecciona una capa</option>
+        <option value="">Capa 1</option>
+        <option value="">Capa 2</option>
+        <option value="">Capa 3</option>
+
+      </select>
+
+      <label for="area_central">Campo 1:</label>
+      <input type="text" id="area_central" class="form-control" />
+
+      <label for="distrito">Campo 2:</label>
+      <input type="text" id="distrito" class="form-control"  />
+
+      <label for="nro_poste">Campo 3:</label>
+      <input type="text" id="nro_poste" class="form-control" />
+
+
+      <button type="button" class="btn btn-success" onclick="searchByFilter()">
+        Buscar
+      </button>
+    </form>
+  </div>
+
+  <script type="text/javascript">
+
+
+    var baseUrl = "http://IP:PORT";  
+
+        window.addEventListener('load', function() {
+          Swal.fire({
+              title: '¡Bienvenido al Demo de SGPC COTEL!',
+              html: `
+             <p><i class="fas fa-globe"></i> Este es un sistema de gestión geográfica.
+              </br>
+              <i class="fas fa-database"></i> El sistema está diseñado para facilitar la gestión de datos geográficos.
+            </p>
+                  
+                  <p>Características principales:</p>
+              <ul style="text-align: left;">
+                <li><i class="fas fa-layer-group"></i> Visualización de capas WMS</li>
+                <li><i class="fas fa-ruler"></i> Herramientas de medición</li>
+                <li><i class="fas fa-info-circle"></i> Consulta de información</li>
+                <li><i class="fas fa-search"></i> Búsqueda por filtros</li>
+            </ul>
+              `,
+              icon: 'info',
+              confirmButtonText: 'Comenzar',
+              confirmButtonColor: '#28a745',
+              backdrop: `
+                  rgba(0,0,123,0.4)
+                  url("../demos/webgis/images/logo.png")
+                  left top
+                  no-repeat
+              `
+          });
+      });
+
+    var map, geojson, layer_name, layerSwitcher, featureOverlay;
+    var container, content, closer;
+
+
+    var container = document.getElementById('popup');
+    var content = document.getElementById('popup-content');
+    var closer = document.getElementById('popup-closer');
+
+    var overlay = new ol.Overlay({
+        element: container,
+        autoPan: true,
+        autoPanAnimation: {
+            duration: 250
+        }
+    });
+
+    closer.onclick = function () {
+        overlay.setPosition(undefined);
+        closer.blur();
+        return false;
+    };
+
+    var view = new ol.View({
+        projection: 'EPSG:4326',
+        center: [-68.20000, -16.53337],
+        zoom: 15,
+    });
+
+
+    var wmsBaseLayer = new ol.layer.Tile({
+        source: new ol.source.TileWMS({
+            url: `${baseUrl}/geoserver/postgres_va/wms`,
+            params: { LAYERS: "ej:capa2" },
+            serverType: "geoserver",
+        }),
+        title: "capa2",
+
+        minZoom: 5, 
+        maxZoom: 25, 
+    });
+
+
+
+    var overlays = new ol.layer.Group({
+      title: "Overlays",
+      layers: [
+          new ol.layer.Image({
+              title: "capa 1",
+              source: new ol.source.ImageWMS({
+                  url: `${baseUrl}/geoserver/wms`,
+                  params: { LAYERS: "ej:capa1" },
+                  ratio: 1,
+                  serverType: "geoserver",
+              }),
+              zIndex: 0,
+              minZoom: 10,
+              maxZoom: 26,
+          }),
+          new ol.layer.Tile({
+              title: "OpenStreetMap",
+              source: new ol.source.OSM(),
+              zIndex: 0,
+              visible: true 
+          }),
+          new ol.layer.Tile({
+              title: 'Esri World Imagery',
+              source: new ol.source.XYZ({
+                  url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+              }),
+              zIndex: 1, 
+              visible: false,
+          })
+      ],
+  });
+    // Crear fuente y capa para puntos simulados
+    var puntosSource = new ol.source.Vector();
+    var puntosLayer = new ol.layer.Vector({
+        source: puntosSource,
+        title: 'Puntos Simulados',
+        zIndex: 99,
+        style: new ol.style.Style({
+            image: new ol.style.Circle({
+                radius: 8,
+                fill: new ol.style.Fill({
+                    color: '#FF69B4'
+                }),
+                stroke: new ol.style.Stroke({
+                    color: '#FF1493',
+                    width: 3,
+                })
+            })
+        })
+    });
+
+    // Agregar algunos puntos simulados
+    var puntosSimilados = [
+        [-68.1833, -16.4833, "Punto 1"],
+        [-68.1900, -16.4900, "Punto 2"],
+        [-68.1750, -16.4750, "Punto 3"],
+        [-68.1800, -16.4800, "Punto 4"]
+    ];
+
+    puntosSimilados.forEach(function(punto) {
+        var feature = new ol.Feature({
+            geometry: new ol.geom.Point(
+                ol.proj.fromLonLat([punto[0], punto[1]])
+            ),
+            name: punto[2]
+        });
+        puntosSource.addFeature(feature);
+    });
+
+    var map = new ol.Map({
+        target: "map",
+        layers: [wmsBaseLayer, overlays, puntosLayer], // Agregar puntosLayer
+        view: new ol.View({
+            projection: "EPSG:3857",
+            center: ol.proj.fromLonLat([-68.1833, -16.4833]),
+            zoom: 16,
+        }),
+    });
+
+
+
+
+    function updateLayerVisibility() {
+        var zoom = map.getView().getZoom();
+
+
+        map.getLayers().forEach(function (layer) {
+            if (layer instanceof ol.layer.Group) {
+
+                layer.getLayers().forEach(function (subLayer) {
+                    controlLayerVisibility(subLayer, zoom);
+                });
+            } else {
+
+                controlLayerVisibility(layer, zoom);
+            }
+        });
+    }
+
+
+    var manualVisibility = {};
+
+
+    function controlLayerVisibility(layer, zoom) {
+        var minZoom = layer.get('minZoom') || 0;
+        var maxZoom = layer.get('maxZoom') || Infinity;
+
+
+        var layerKey = layer.get('title');
+
+
+        if (!layerKey) return;
+
+
+        var isManuallyVisible = manualVisibility[layerKey];
+
+
+        if (isManuallyVisible === undefined || isManuallyVisible) {
+            if (zoom >= minZoom && zoom <= maxZoom) {
+                layer.setVisible(true);
+            } else {
+                layer.setVisible(false);
+            }
+        } else {
+
+            layer.setVisible(false);
+        }
+    }
+    
+    map.getView().on('change:resolution', function () {
+        updateLayerVisibility();
+    });
+
+
+  
+    function updateLayerVisibility() {
+        var zoom = map.getView().getZoom();
+
+        map.getLayers().forEach(function (layer) {
+            if (layer instanceof ol.layer.Group) {
+                layer.getLayers().forEach(function (subLayer) {
+                    controlLayerVisibility(subLayer, zoom);
+                });
+            } else {
+                controlLayerVisibility(layer, zoom);
+            }
+        });
+    }
+
+
+    updateLayerVisibility();
+
+
+    overlays.getLayers().forEach(function (layer) {
+        layer.on('change:visible', function () {
+            var layerKey = layer.get('title');
+            
+            manualVisibility[layerKey] = layer.getVisible();
+        });
+    });
+
+
+    wmsBaseLayer.on('change:visible', function () {
+        var layerKey = wmsBaseLayer.get('title');
+        manualVisibility[layerKey] = wmsBaseLayer.getVisible();
+    });
+
+    var overlay = new ol.Overlay({
+        element: container,
+        autoPan: true,
+        autoPanAnimation: {
+            duration: 250
+        }
+    });
+    map.addOverlay(overlay);
+
+    closer.onclick = function () {
+        overlay.setPosition(undefined);
+        closer.blur();
+        return false;
+    };
+
+    var zoom = new ol.control.Zoom({ zoomInLabel: '+', zoomOutLabel: '-' });
+    map.addControl(zoom);
+
+    var slider = new ol.control.ZoomSlider();
+    map.addControl(slider);
+
+
+
+    const elAltoCoords = [-68.1833, -16.4833];
+
+
+    var elAltoCoords3857 = ol.proj.fromLonLat(elAltoCoords);
+
+ 
+    const buffer = 0.05; 
+
+
+    var extent = [
+        elAltoCoords3857[0] - buffer * 20037508.34 / 180,
+        elAltoCoords3857[1] - buffer * 20037508.34 / 180, 
+        elAltoCoords3857[0] + buffer * 20037508.34 / 180,
+        elAltoCoords3857[1] + buffer * 20037508.34 / 180  
+    ];
+
+
+    var zoom_ex = new ol.control.ZoomToExtent({
+        extent: extent 
+    });
+
+
+    map.addControl(zoom_ex);
+
+
+
+    var layerSwitcher = new ol.control.LayerSwitcher({
+        activationMode: 'click',
+        startActive: true,
+        tipLabel: 'Layers', 
+        groupSelectStyle: 'children', 
+        collapseTipLabel: 'Collapse layers',
+    });
+    map.addControl(layerSwitcher);
+
+
+
+
+
+    document.getElementById('toggle-legend-overlay-btn').addEventListener('click', function () {
+        var legendOverlay = document.getElementById('legend-overlay');
+        var toggleBtn = document.getElementById('toggle-legend-overlay-btn');
+        var icon = toggleBtn.querySelector('i'); 
+
+        if (legendOverlay.classList.contains('show')) {
+            legendOverlay.classList.remove('show');
+            toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Mostrar Leyenda'; 
+        } else {
+            legendOverlay.classList.add('show');
+            toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar Leyenda'; 
+        }
+    });
+
+
+    map.on('click', function(evt) {
+      var feature = map.forEachFeatureAtPixel(evt.pixel, function(feature) {
+          return feature;
+      });
+
+      if (feature && feature.get('name')) {
+          var coordinates = feature.getGeometry().getCoordinates();
+          var lonlat = ol.proj.transform(coordinates, 'EPSG:3857', 'EPSG:4326');
+          
+          content.innerHTML = `
+              <p><strong>${feature.get('name')}</strong></p>
+              <p>Longitud: ${lonlat[0].toFixed(4)}</p>
+              <p>Latitud: ${lonlat[1].toFixed(4)}</p>
+          `;
+          
+          overlay.setPosition(coordinates);
+      }
+  });
+
+    function legend() {
+        const legendElement = $('#overlay');
+        legendElement.empty(); 
+
+        const noLayers = overlays.getLayers().getLength(); 
+
+
+        const title = $('<h4>').text('Lectura');
+        legendElement.append(title);
+
+ 
+        const fragment = document.createDocumentFragment();
+
+
+        const legendURLs = [];
+        for (let i = 0; i < noLayers; i++) {
+            const layerTitle = overlays.getLayers().item(i).get('title');
+            const legendURL = `http://IP:PORT/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=${layerTitle}`;
+            legendURLs.push({ title: layerTitle, url: legendURL });
+        }
+
+   
+        legendURLs.forEach(({ title, url }) => {
+            const layerTitleElement = $('<p>').text(title);
+            const img = new Image();
+            img.src = url;
+
+
+            fragment.appendChild(layerTitleElement[0]);
+            fragment.appendChild(img);
+        });
+
+  
+        legendElement.append(fragment);
+    }
+
+
+    legend();
+
+
+
+
+    let currentFeatureId = null;
+    let isGetFeatureInfoActive = false; 
+
+
+    document.getElementById('getinfotype').addEventListener('change', function () {
+      const selectedValue = this.value;
+  
+      if (selectedValue === 'activate_getinfo') {
+          isGetFeatureInfoActive = true;
+          // Desactivar la medición
+          document.getElementById('measuretype').value = 'select';
+          if (window.draw) {  // Changed from draw to window.draw
+              map.removeInteraction(window.draw);
+              window.draw = null;
+          }
+            Swal.fire({
+                icon: 'info',
+                title: 'Activado',
+                text: 'Info. Activada. Haz clic en cualquier lugar del mapa para obtener información.',
+                timer: 3000, 
+                showConfirmButton: false 
+            });
+        } else if (selectedValue === 'deactivate_getinfo') {
+            isGetFeatureInfoActive = false; 
+            Swal.fire({
+                icon: 'warning',
+                title: 'Desactivado',
+                text: 'Info. Desactivada. No podrás obtener información al hacer clic en el mapa.',
+                timer: 3000, 
+                showConfirmButton: false 
+            });
+        }
+    });
+
+
+    map.on('singleclick', function (evt) {
+      if (!isGetFeatureInfoActive) return;
+
+      // Mostrar indicador de carga
+      Swal.fire({
+          title: "Consultando...",
+          text: "Obteniendo información de las capas",
+          icon: "info",
+          allowOutsideClick: false,
+          showConfirmButton: false,
+          didOpen: () => {
+              Swal.showLoading();
+          }
+      });
+
+      content.innerHTML = '';
+      var coordinate = evt.coordinate;
+
+      // Datos simulados para diferentes capas
+      const mockFeatures = {
+          'Postes': [
+              {
+                  id: 'poste.1',
+                  properties: {
+                      gid: 1,
+                      codigo: 'P001',
+                      altura: '9m',
+                      material: 'Hormigón',
+                      estado: 'Bueno'
+                  }
+              }
+          ],
+          'Cajas': [
+              {
+                  id: 'caja.1',
+                  properties: {
+                      gid: 1,
+                      codigo: 'C001',
+                      tipo: 'Distribución',
+                      capacidad: '16 puertos',
+                      estado: 'Activo'
+                  }
+              }
+          ]
+      };
+
+      // Simular tiempo de respuesta
+      setTimeout(() => {
+          featuresMap = mockFeatures;
+          var foundFeature = true;
+
+          // Crear checkboxes para las capas simuladas
+          Object.keys(mockFeatures).forEach(layerTitle => {
+              var layerContainer = document.createElement('div');
+              layerContainer.id = 'container-' + layerTitle;
+              layerContainer.classList.add('form-check', 'my-2');
+
+              var checkbox = document.createElement('input');
+              checkbox.type = 'checkbox';
+              checkbox.id = 'checkbox-' + layerTitle;
+              checkbox.classList.add('form-check-input');
+
+              var label = document.createElement('label');
+              label.htmlFor = 'checkbox-' + layerTitle;
+              label.classList.add('form-check-label');
+              label.textContent = layerTitle;
+
+              layerContainer.appendChild(checkbox);
+              layerContainer.appendChild(label);
+              content.appendChild(layerContainer);
+          });
+
+          var acceptButton = document.createElement('button');
+          acceptButton.textContent = 'Detalles';
+          acceptButton.classList.add('btn', 'btn-success', 'my-2');
+          acceptButton.onclick = mostrarDatosEdicion;
+          content.appendChild(acceptButton);
+
+          overlay.setPosition(coordinate);
+          Swal.close();
+      }, 1000);
+  });
+
+
+
+    function mostrarDatosEdicion() {
+        var detailedContent = "";
+        var layersChecked = false; 
+
+        document.querySelectorAll('[id^="checkbox-"]').forEach(function (checkbox) {
+            if (checkbox.checked) {
+                layersChecked = true;
+                var layerTitle = checkbox.nextElementSibling.textContent;
+
+
+                detailedContent += `<h5>Capa: ${layerTitle}</h5>`;
+                detailedContent += "<table class='table table-bordered'>";
+
+
+                var features = featuresMap[layerTitle]; 
+
+                features.forEach(function (feature) {
+                    var properties = feature.properties;
+                    var fid = feature.id;
+                    var gid = properties.gid; 
+
+                    for (var key in properties) {
+
+                        detailedContent += `
+                        <tr data-fid="${fid}" data-gid="${gid}" data-table="${layerTitle}">
+                            <td>${key}</td>
+                            <td>
+                                <span class="value" id="value-${key}">${properties[key]}</span>
+                                <input type="text" class="form-control edit-input d-none" id="input-${key}" value="${properties[key]}" />
+                            </td>
+                        </tr>`;
+                    }
+
+
+                });
+
+                detailedContent += "</table>"; 
+            }
+        });
+
+        if (layersChecked) {
+            content.innerHTML = detailedContent; 
+        } else {
+            Swal.fire({
+                icon: 'info',
+                title: 'Ninguna capa seleccionada',
+                text: 'Por favor, selecciona al menos una capa para ver los datos.',
+                confirmButtonText: 'Aceptar'
+            });
+        }
+    }
+
+
+    function wms_layers() {
+
+      Swal.fire({
+          title: "Cargando capas...",
+          text: "Por favor espera mientras obtenemos las capas disponibles",
+          icon: "info",
+          allowOutsideClick: false,
+          showConfirmButton: false,
+          didOpen: () => {
+              Swal.showLoading();
+          }
+      });
+  
+      $(function () {
+          $("#wms_layers_window").dialog({
+              height: 400,
+              width: 800,
+              modal: true
+          });
+          $("#wms_layers_window").show();
+      });
+  
+
+      const mockWmsLayers = [
+          { name: 'cotel:postes', title: 'Postes', abstract: 'Capa de postes' },
+          { name: 'cotel:cajas', title: 'Cajas', abstract: 'Capa de cajas de distribución' },
+          { name: 'cotel:cables', title: 'Cables', abstract: 'Red de cables de fibra óptica' },
+          { name: 'cotel:areas', title: 'Áreas', abstract: 'Áreas de cobertura del servicio' }
+      ];
+  
+
+      setTimeout(() => {
+          $('#table_wms_layers').empty();
+          $('<tr></tr>').html('<th>Name</th><th>Title</th><th>Abstract</th>').appendTo('#table_wms_layers');
+          
+          mockWmsLayers.forEach(layer => {
+              $('<tr></tr>').html(
+                  '<td>' + layer.name + '</td>' +
+                  '<td>' + layer.title + '</td>' +
+                  '<td>' + layer.abstract + '</td>'
+              ).appendTo('#table_wms_layers');
+          });
+  
+          addRowHandlers();
+          Swal.close();
+      }, 1000);
+  
+      var divContainer = document.getElementById("wms_layers_window");
+      var table1 = document.getElementById("table_wms_layers");
+      divContainer.innerHTML = "";
+      divContainer.appendChild(table1);
+      $("#wms_layers_window").show();
+  
+      var add_map_btn = document.createElement("BUTTON");
+      add_map_btn.setAttribute("id", "add_map_btn");
+      add_map_btn.innerHTML = "Add Layer to Map";
+      add_map_btn.className = "btn btn-primary"; 
+      add_map_btn.setAttribute("onclick", "add_layer()");
+      divContainer.appendChild(add_map_btn);
+  
+  
+
+function addRowHandlers() {
+            var rows = document.getElementById("table_wms_layers").rows;
+            var table = document.getElementById('table_wms_layers');
+            var heads = table.getElementsByTagName('th');
+            var col_no;        
+
+            for (var i = 0; i < heads.length; i++) {
+                var head = heads[i];
+                if (head.innerHTML == 'Name') {
+                    col_no = i + 1;
+                }
+            }
+
+            for (i = 0; i < rows.length; i++) {
+                rows[i].onclick = function () {
+                    return function () {
+                        $("#table_wms_layers td").each(function () {
+                            $(this).parent("tr").css("background-color", "white");
+                        });
+                        var cell = this.cells[col_no - 1];
+                        layer_name = cell.innerHTML;
+
+                        $("#table_wms_layers td:nth-child(" + col_no + ")").each(function () {
+                            if ($(this).text() == layer_name) {
+                                $(this).parent("tr").css("background-color", "grey");
+                            }
+                        });
+                    };
+                }(rows[i]);
+            }
+        }
+    }
+
+
+
+
+    function add_layer() {
+      if (!layer_name) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Ninguna capa seleccionada',
+            text: 'Por favor, selecciona una capa de la tabla antes de continuar',
+            confirmButtonText: 'Entendido'
+        });
+        return;
+    }
+      Swal.fire({
+          title: "Simulando Agregar capa...",
+          text: "Por favor espera mientras se agrega la capa al mapa",
+          icon: "info",
+          allowOutsideClick: false,
+          showConfirmButton: false,
+          didOpen: () => {
+              Swal.showLoading();
+          }
+      });
+  
+      var name = layer_name.split(":");
+  
+      var minZoom = 17;
+      var maxZoom = 26;
+  
+      // Simulated layer with static image
+      var layer_wms = new ol.layer.Image({
+          title: name[1],
+          source: new ol.source.ImageStatic({
+              url: '../demos/webgis/images/mock_layer.png', // Replace with path to a static image
+              imageExtent: ol.proj.transformExtent(
+                  [-68.2, -16.5, -68.1, -16.4],
+                  'EPSG:4326',
+                  'EPSG:3857'
+              )
+          }),
+          minZoom: minZoom,
+          maxZoom: maxZoom,
+          visible: true
+      });
+  
+      overlays.getLayers().push(layer_wms);
+  
+      setTimeout(() => {
+          const mockExtent = [-68.2, -16.5, -68.1, -16.4];
+          const transformedExtent = ol.proj.transformExtent(mockExtent, 'EPSG:4326', 'EPSG:3857');
+  
+          map.getView().fit(
+              transformedExtent,
+              { duration: 1590, size: map.getSize() }
+          );
+  
+          layerSwitcher.renderPanel();
+          legend();
+          $("#wms_layers_window").dialog("close");
+          updateLayerVisibility();
+  
+          Swal.close();
+  
+          Swal.fire({
+              icon: 'success',
+              title: 'Capa agregada',
+              text: `La capa ${name[1]} ha sido agregada exitosamente`,
+              timer: 2000,
+              showConfirmButton: false
+          });
+      }, 1500);
+  }
+
+    map.getView().on('change:resolution', function () {
+        updateLayerVisibility();
+
+    });
+  </script>
+</body>
+
+</html>

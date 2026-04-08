@@ -1,0 +1,757 @@
+/* Estilo para el mapa */
+#map {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 75px;
+    z-index: 0;
+  }
+
+/* Estilos para el control de capas */
+.layers-control {
+    position: absolute;
+    top: 50px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    min-width: 200px;
+    color: #fff;
+}
+.layer-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #45f3ff;
+    cursor: pointer;
+    position: relative;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+}
+
+.layer-item input[type="checkbox"]:checked {
+    background-color: #45f3ff;
+    border-color: #45f3ff;
+    box-shadow: 0 0 10px rgba(69, 243, 255, 0.3);
+}
+
+.layer-item input[type="checkbox"]:hover {
+    transform: scale(1.1);
+}
+.layer-item {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    transition: 0.3s ease;
+    border-radius: 6px;
+}
+
+.layer-item:hover {
+    background: rgba(69, 243, 255, 0.1);
+}
+
+.layer-item label {
+    margin-left: 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.layers-toggle-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.layers-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.layers-toggle-btn ion-icon {
+    font-size: 24px;
+}
+
+.layer-group {
+    margin-bottom: 15px;
+}
+
+.layer-group h3 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 5px;
+}
+
+
+/* Estilo para el popup */
+.ol-popup {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    bottom: 12px;
+    left: -50px;
+    min-width: 280px;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.ol-popup:after, .ol-popup:before {
+    top: 100%;
+    border: solid transparent;
+    content: " ";
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.ol-popup:after {
+    border-top-color: rgba(0, 0, 0, 0.5);
+    border-width: 10px;
+    left: 48px;
+    margin-left: -10px;
+}
+
+.ol-popup:before {
+    border-top-color: rgba(255, 255, 255, 0.1);
+    border-width: 11px;
+    left: 48px;
+    margin-left: -11px;
+}
+
+.ol-popup-closer {
+    text-decoration: none;
+    position: absolute;
+    top: 2px;
+    right: 40px;
+    font-size: 20px;
+    color: #666;
+    font-weight: bold;
+}
+
+.ol-popup-closer:hover {
+    color: #777;
+}
+
+.popup-info {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.popup-info p {
+    margin: 8px 0;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* Estilos para controles de zoom */
+.ol-zoom {
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 8px;
+    padding: 2px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.ol-zoom .ol-zoom-in,
+.ol-zoom .ol-zoom-out {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    padding: 8px 12px;
+    margin: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-radius: 4px;
+}
+
+.ol-zoom .ol-zoom-in:hover,
+.ol-zoom .ol-zoom-out:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ol-zoomslider {
+    position: absolute;
+    left: 5px;
+    top: 90px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    height: 150px;
+    width: 24px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.ol-zoomslider-thumb {
+    background: #fff;
+    margin: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.ol-zoomslider:hover .ol-zoomslider-thumb {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Ajustes responsive para el mapa */
+@media screen and (max-width: 768px) {
+    #map {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: manipulation;
+    }
+    .mobile-menu-btn {
+        position: fixed;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.expanded ~ .mobile-menu-btn {
+        transform: translateX(200px);
+    }
+    
+    .ol-zoom {
+        left: 15px !important;
+        top: 80px !important;
+    }
+
+    .ol-zoomslider {
+        display: none; /* Ocultamos el slider en móviles */
+    }
+
+    .layers-control {
+        max-height: 50vh;
+        overflow-y: auto;
+        width: 200px;
+        right: 10px;
+        left: auto;
+        top: 60px;
+        transform: none;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .layer-item label {
+        font-size: 12px;
+    }
+
+    .layer-group h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .layers-toggle-btn {
+        top: 15px;
+        right: 15px;
+        padding: 12px;
+    }
+
+}
+
+/* Estilos para la lectura de capas */
+.leyenda-toggle-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1001;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: none;
+    border-radius: 4px;
+    padding: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.leyenda-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.leyenda-toggle-btn ion-icon {
+    font-size: 24px;
+}
+
+#leyenda {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#leyenda h4 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 5px;
+}
+
+.leyenda-item {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+    padding: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s ease;
+    background: rgba(110, 109, 109, 0.253);
+    border-radius: 4px;
+}
+
+.leyenda-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.leyenda-item img {
+    max-width: 80%;
+    height: auto;
+    margin-top: 5px;
+    background: transparent;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.leyenda-texto {
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+@media screen and (max-width: 768px) {
+    #leyenda {
+        max-height: 280px;
+        width: 200px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .leyenda-texto {
+        font-size: 12px;
+    }
+}
+
+/* panel de filtros */
+/* Estilos del Modal */
+.modal-header {
+    padding-right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-modal .modal-content {
+    background: linear-gradient(180deg, #1b1b1b, #232323);
+    margin: 2% auto;
+    padding: 30px;
+    border-radius: 16px;
+    width: 800px; /* Aumentado el ancho */
+    max-height: 90vh; /* Aumentado el alto máximo */
+    position: relative;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    overflow-y: auto;
+}
+
+/* Agregar layout de grid para los filtros */
+.filter-modal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.filter-groups-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(350px, 1fr));
+    grid-template-rows: repeat(2, auto);
+    gap: 30px;
+}
+
+.search-modal .modal-content {
+    margin: 15% auto;
+    padding: 20px;
+}
+
+.search-group {
+    position: relative;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+#searchGlobal {
+    margin-top: 10px;
+}
+.search-example {
+    margin-top: 15px;
+}
+
+.search-modal .modal-body {
+    padding: 0;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #45f3ff, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.filter-group {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    min-height: 400px;
+    min-width: 350px; /* Añadido ancho mínimo */
+    border-color: #45f3ff;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #45f3ff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.close:hover {
+    background: rgba(69, 243, 255, 0.1);
+    color: #45f3ff;
+    transform: rotate(90deg);
+}
+
+/* Ajuste del header para el nuevo posicionamiento del close */
+.modal-header {
+    padding-right: 40px;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+    width: 50%;
+}
+.filter-group:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(69, 243, 255, 0.2);
+}
+
+.filter-group label {
+    color: #45f3ff;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: #1c1d24;
+    color: #fff;
+    transition: 0.3s ease;
+}
+
+.filter-select option {
+    background: #1c1d24;
+    color: #fff;
+    padding: 8px;
+}
+
+.filter-select:hover, .filter-select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.filter-button {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+#apply-filters {
+    background: linear-gradient(45deg, #45f3ff, #8b5cf6);
+    color: #1b1b1b;
+}
+
+#apply-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(69, 243, 255, 0.3);
+}
+
+#reset-filters {
+    background: rgba(220, 53, 69, 0.2);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+#reset-filters:hover {
+    background: rgba(220, 53, 69, 0.3);
+    border-color: rgba(220, 53, 69, 0.4);
+}
+/* Ajuste responsive para móviles */
+@media screen and (max-width: 850px) {
+    .filter-modal .modal-content {
+        width: 95%;
+        margin: 2% auto;
+        padding: 20px;
+    }
+
+    .filter-groups-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .filter-group {
+        min-width: 100%;
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .checkbox-container {
+        max-height: 250px;
+    }
+}
+
+/* Estilo para los checks */
+.checkbox-container {
+    margin-top: 15px;
+    max-height: 350px; /* Aumentado el alto máximo de los contenedores de checkbox */
+    overflow-y: auto;
+    padding: 15px;
+    background: #1b1b1b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-color: rgba(255, 250, 240, 0.144);
+}
+
+/* Estilos para la barra de desplazamiento */
+.checkbox-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.checkbox-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.checkbox-container::-webkit-scrollbar-thumb {
+    background-color: #45f3ff;
+    border-radius: 3px;
+}
+
+.checkbox-option {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.checkbox-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.checkbox-option:last-child {
+    border-bottom: none;
+}
+
+.checkbox-option label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.checkbox-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #45f3ff;
+    cursor: pointer;
+}
+
+.checkbox-option input[type="checkbox"]:checked + span {
+    color: #45f3ff;
+}
+
+.checkbox-option span {
+    color: #fff;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.buscar-global-filter {
+    position: relative;  /* Añadido position relative */
+    margin-bottom: 20px;
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.search-results-Global {
+    position: absolute;
+    top: 100%;          /* Ajustado para que se coloque debajo del input */
+    left: 0;
+    right: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    background: #1b1b1b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;    /* Añadido pequeño margen superior */
+}
+
+#radar-icon {
+    position: static;
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    opacity: 0.7;
+    margin-left: 5px;
+}
+
+#searchGlobal{
+    width: 100%;
+    padding: 12px 40px 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: #1b1b1b;
+    color: #fff;
+    font-size: 14px;
+}
+
+
+#searchGlobal:hover, #searchGlobal:focus  {
+    border-color: #45f3ff;
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+}
+
+.search-results-Global {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    background: #1b1b1b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.search-result-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-result-item:hover {
+    background: rgba(69, 243, 255, 0.1);
+}
+
+/* Estilo para la ubicación */
+.location-active {
+    cursor: crosshair !important;
+}
+
+.location-active .ol-viewport {
+    cursor: crosshair !important;
+}
+
+

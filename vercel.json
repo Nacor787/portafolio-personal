@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/css/(.*)",
+      "dest": "/public/css/$1"
+    },
+    {
+      "src": "/js/(.*)",
+      "dest": "/public/js/$1"
+    },
+    {
+      "src": "/libs/(.*)",
+      "dest": "/public/libs/$1"
+    },
+    {
+      "src": "/adminS",
+      "dest": "/views/adminS.html"
+    },
+    {
+      "src": "/adminC",
+      "dest": "/views/adminC.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/",
+      "dest": "/views/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/views/$1"
+    }
+  ]
+}

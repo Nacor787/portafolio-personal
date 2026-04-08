@@ -1,0 +1,155 @@
+html, body {
+    overflow-x: hidden; /* Cambiar a solo ocultar scroll horizontal */
+    height: 100%;
+}
+
+/* Ajuste para el contenedor principal */
+.content {
+    margin-left: 95px;
+    padding: 15px; /* Reducido el padding */
+    height: auto; /* Cambiado de 100vh */
+    min-height: 100vh;
+    width: calc(100vw - 135px);
+    overflow-y: auto;
+}
+
+.card {
+    margin-bottom: 20px;
+    height: auto;
+    min-height: auto; /* Cambiado de calc(100vh - 80px) */
+    max-height: 600px; /* Añadido límite máximo */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body {
+    flex: 1;
+    overflow: auto;
+}
+
+.table-responsive {
+    height: auto;
+    min-height: 200px; /* Reducido de 300px */
+    max-height: 400px; /* Añadido límite máximo */
+    overflow: auto;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table td, .table th {
+    padding: 0.3rem 0.4rem; /* Reducido el padding */
+    line-height: 1.1; /* Reducido el alto de línea */
+    font-size: 0.9rem; /* Reducido tamaño de fuente */
+}
+
+/* Estilizar la barra de desplazamiento */
+.card-body::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.card-body::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.card-body::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #4CAF50;
+    border-radius: 4px;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+    border-color: #45a049;
+}
+
+.modal-content {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #4CAF50;
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+}
+
+.form-select option {
+    background-color: #343a40;
+    color: white;
+}
+
+.btn-edit, .btn-delete {
+    padding: 0.25rem 0.5rem; /* Reducir tamaño de botones */
+    font-size: 0.875rem;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+@media screen and (max-width: 768px) {
+    .content {
+        margin-left: 0;
+        padding: 10px;
+        width: 90vw; /* Cambiado de 85vw a 100vw */
+        padding-left: 0; /* Eliminar padding izquierdo */
+        padding-right: 0; /* Eliminar padding derecho */
+
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn-primary {
+        width: auto;
+    }
+}
+
+
+
+
+               
+            
