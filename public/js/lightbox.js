@@ -61,6 +61,9 @@
         updateLightbox();
         lightboxEl.classList.add('show');
         document.body.style.overflow = 'hidden';
+        if (typeof global.pauseSmoothScroll === 'function') {
+            global.pauseSmoothScroll();
+        }
         if (closeBtn) {
             closeBtn.focus();
         }
@@ -73,6 +76,9 @@
             imgEl.removeAttribute('src');
         }
         document.body.style.overflow = '';
+        if (typeof global.resumeSmoothScroll === 'function') {
+            global.resumeSmoothScroll();
+        }
         if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
             lastTriggerEl.focus();
         }

@@ -39,6 +39,7 @@
     <!-- Vendor Styles -->
     <link href="/public/libs/boostrap/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/public/openlayers/ol.css">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css">
 
     <!-- Portfolio Styles -->
     <link rel="stylesheet" href="/public/css/styles.css">
@@ -663,7 +664,7 @@
                         </div>
                     </div>
 
-                    <div id="map" class="map-container" role="region" aria-label="Mapa interactivo de La Paz en OpenLayers"></div>
+                    <div id="map" class="map-container" data-lenis-prevent role="region" aria-label="Mapa interactivo de La Paz en OpenLayers"></div>
                 </div>
             </div>
         </section>
@@ -1036,9 +1037,9 @@
     </button>
 
     <!-- Project Technical Detail Modal -->
-    <div class="detail-modal-overlay" id="project-modal" role="dialog" aria-modal="true"
+    <div class="detail-modal-overlay" id="project-modal" data-lenis-prevent role="dialog" aria-modal="true"
         aria-labelledby="project-modal-title">
-        <div class="detail-modal-dialog">
+        <div class="detail-modal-dialog" data-lenis-prevent>
             <div class="detail-modal-header">
                 <div>
                     <h3 class="detail-modal-title" id="project-modal-title">Ficha técnica</h3>
@@ -1059,7 +1060,7 @@
     </div>
 
     <!-- Lightbox Modal -->
-    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-overlay" id="lightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
         <div class="lightbox-dialog">
             <div class="lightbox-header">
                 <h3 class="lightbox-title" id="lightbox-title">Capturas del proyecto</h3>
@@ -1086,6 +1087,7 @@
          ============================ -->
     <script src="/public/libs/boostrap/bootstrap.bundle.min.js" defer></script>
     <script src="/public/openlayers/ol.js" defer></script>
+    <script src="https://unpkg.com/lenis@1/dist/lenis.min.js" defer></script>
     <script src="/public/js/projects-data.js" defer></script>
     <script src="/public/js/main.js" defer></script>
     <script src="/public/js/contact.js" defer></script>

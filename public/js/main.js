@@ -52,8 +52,51 @@
         });
     }
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis = null;
+
+    if (!prefersReducedMotion && typeof window.Lenis === 'function') {
+        lenis = new window.Lenis({
+            duration: 1.05,
+            smoothWheel: true,
+            autoRaf: true
+        });
+        lenis.on('scroll', onScroll);
+    }
+
+    window.pauseSmoothScroll = function () {
+        if (lenis) lenis.stop();
+    };
+
+    window.resumeSmoothScroll = function () {
+        if (lenis) lenis.start();
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Smooth anchor navigation integrated with Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            if (lenis) {
+                e.preventDefault();
+                const offset = href === '#home' || href === '#main-content' ? 0 : -76;
+                lenis.scrollTo(target, { offset: offset });
+                if (anchor.classList.contains('skip-link')) {
+                    target.setAttribute('tabindex', '-1');
+                    target.focus({ preventScroll: true });
+                }
+                if (history && history.replaceState) {
+                    history.replaceState(null, '', href);
+                }
+            }
+        });
+    });
 
     // Collapse mobile nav after link click
     navLinks.forEach(function (link) {
@@ -71,13 +114,16 @@
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (lenis) {
+                lenis.scrollTo(0);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     }
 
     // Subtle section reveal respecting reduced motion
     const animatedSections = document.querySelectorAll('.animate-on-scroll');
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         animatedSections.forEach(function (el) {
@@ -228,6 +274,9 @@
 
         detailModal.classList.add('show');
         document.body.style.overflow = 'hidden';
+        if (typeof window.pauseSmoothScroll === 'function') {
+            window.pauseSmoothScroll();
+        }
         if (detailCloseBtn) {
             detailCloseBtn.focus();
         }
@@ -237,6 +286,9 @@
         if (!detailModal || !detailModal.classList.contains('show')) return;
         detailModal.classList.remove('show');
         document.body.style.overflow = '';
+        if (typeof window.resumeSmoothScroll === 'function') {
+            window.resumeSmoothScroll();
+        }
         if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
             lastTriggerEl.focus();
         }
