@@ -20,6 +20,18 @@
       "dest": "/public/libs/$1"
     },
     {
+      "src": "/img/(.*)",
+      "dest": "/public/img/$1"
+    },
+    {
+      "src": "/cv/(.*)",
+      "dest": "/public/cv/$1"
+    },
+    {
+      "src": "/openlayers/(.*)",
+      "dest": "/public/openlayers/$1"
+    },
+    {
       "src": "/adminS",
       "dest": "/views/adminS.html"
     },

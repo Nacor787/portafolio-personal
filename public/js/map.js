@@ -1,9 +1,21 @@
 /* ==============================================
-   OPENLAYERS MAP — Mapa interactivo
-   Toggle entre OpenStreetMap y Vista Satelital
-   Click para obtener coordenadas
+   OPENLAYERS MAP — Visor GIS Interactivo
+   - Toggle entre OpenStreetMap y Vista Satelital
+   - Lectura de coordenadas EPSG:4326 al hacer clic
+   - Botón accesible para copiar coordenadas
    ============================================== */
 (function () {
+    'use strict';
+
+    const mapTarget = document.getElementById('map');
+    if (!mapTarget || typeof ol === 'undefined') return;
+
+    const osmBtn = document.getElementById('osm-btn');
+    const satelliteBtn = document.getElementById('satellite-btn');
+    const coordsTextEl = document.getElementById('map-coords-text');
+    const copyCoordsBtn = document.getElementById('map-copy-coords');
+    let lastCoordsString = '';
+
     const osmLayer = new ol.layer.Tile({
         source: new ol.source.OSM(),
         visible: true
@@ -12,7 +24,8 @@
     const satelliteLayer = new ol.layer.Tile({
         source: new ol.source.XYZ({
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-            maxZoom: 19
+            maxZoom: 19,
+            attributions: 'Tiles &copy; Esri'
         }),
         visible: false
     });
@@ -26,35 +39,85 @@
         })
     });
 
-    // Toggle OSM
-    document.getElementById('osm-btn').addEventListener('click', function () {
-        osmLayer.setVisible(true);
-        satelliteLayer.setVisible(false);
-        this.classList.add('active');
-        document.getElementById('satellite-btn').classList.remove('active');
-    });
+    function setActiveLayer(mode) {
+        const isOsm = mode === 'osm';
+        osmLayer.setVisible(isOsm);
+        satelliteLayer.setVisible(!isOsm);
 
-    // Toggle Satelital
-    document.getElementById('satellite-btn').addEventListener('click', function () {
-        osmLayer.setVisible(false);
-        satelliteLayer.setVisible(true);
-        this.classList.add('active');
-        document.getElementById('osm-btn').classList.remove('active');
-    });
+        if (osmBtn) {
+            osmBtn.classList.toggle('active', isOsm);
+            osmBtn.setAttribute('aria-pressed', String(isOsm));
+        }
+        if (satelliteBtn) {
+            satelliteBtn.classList.toggle('active', !isOsm);
+            satelliteBtn.setAttribute('aria-pressed', String(!isOsm));
+        }
+    }
 
-    // Click en el mapa para mostrar coordenadas
+    if (osmBtn) {
+        osmBtn.addEventListener('click', function () {
+            setActiveLayer('osm');
+        });
+    }
+
+    if (satelliteBtn) {
+        satelliteBtn.addEventListener('click', function () {
+            setActiveLayer('satellite');
+        });
+    }
+
+    if (copyCoordsBtn) {
+        copyCoordsBtn.addEventListener('click', async function () {
+            if (!lastCoordsString) return;
+            try {
+                await navigator.clipboard.writeText(lastCoordsString);
+                copyCoordsBtn.textContent = 'Copiado';
+                setTimeout(function () {
+                    copyCoordsBtn.textContent = 'Copiar';
+                }, 2000);
+            } catch {
+                copyCoordsBtn.textContent = 'No disponible';
+            }
+        });
+    }
+
     map.on('click', function (evt) {
         const lonLat = ol.proj.transform(evt.coordinate, 'EPSG:3857', 'EPSG:4326');
+        const lon = lonLat[0].toFixed(5);
+        const lat = lonLat[1].toFixed(5);
+        lastCoordsString = lat + ', ' + lon;
+
+        if (coordsTextEl) {
+            coordsTextEl.textContent = 'Lat: ' + lat + ' · Lon: ' + lon + ' (EPSG:4326)';
+        }
+        if (copyCoordsBtn) {
+            copyCoordsBtn.disabled = false;
+        }
+
         const popup = document.createElement('div');
         popup.className = 'ol-popup';
-        popup.innerHTML = `
-            <div class="popup-closer">&times;</div>
-            <div class="popup-content">
-                <p>Lon: ${lonLat[0].toFixed(4)}</p>
-                <p>Lat: ${lonLat[1].toFixed(4)}</p>
-            </div>
-        `;
-        popup.querySelector('.popup-closer').addEventListener('click', () => map.getOverlays().clear());
+
+        const closer = document.createElement('button');
+        closer.type = 'button';
+        closer.className = 'popup-closer';
+        closer.setAttribute('aria-label', 'Cerrar coordenadas');
+        closer.innerHTML = '&times;';
+        closer.addEventListener('click', function () {
+            map.getOverlays().clear();
+        });
+
+        const content = document.createElement('div');
+        content.className = 'popup-content';
+
+        const pLat = document.createElement('p');
+        pLat.textContent = 'Lat: ' + lat;
+        const pLon = document.createElement('p');
+        pLon.textContent = 'Lon: ' + lon;
+
+        content.appendChild(pLat);
+        content.appendChild(pLon);
+        popup.appendChild(closer);
+        popup.appendChild(content);
 
         const overlay = new ol.Overlay({
             element: popup,
@@ -62,7 +125,7 @@
             positioning: 'bottom-center',
             offset: [0, -10],
             autoPan: true,
-            autoPanAnimation: { duration: 250 }
+            autoPanAnimation: { duration: 220 }
         });
 
         map.getOverlays().clear();

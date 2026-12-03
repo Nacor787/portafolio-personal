@@ -1,250 +1,365 @@
 /* =============================================
-   MAP SECTION
+   INTERACTIVE MAP SECTION (#mapas)
    ============================================= */
-#mapas {
-    padding: 100px 0;
-}
-
-.map-intro {
-    max-width: 700px;
-    margin: 0 auto 2rem;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.05rem;
-    line-height: 1.8;
-}
-
 .map-card {
-    background: rgba(0, 0, 0, 0.75);
-    padding: 25px;
-    border-radius: 16px;
-    border: 1px solid rgba(0, 242, 255, 0.2);
-    box-shadow: 0 0 20px rgba(0, 242, 255, 0.05);
-    width: 90%;
-    margin: 0 auto;
-    max-width: 1100px;
-    transition: all 0.3s ease;
+    background: var(--bg-surface);
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
 }
 
-.map-controls {
+.map-toolbar {
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 0.75rem;
     margin-bottom: 1rem;
 }
 
+.map-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: var(--bg-base);
+    padding: 0.3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+}
+
 .map-toggle-btn {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(0, 242, 255, 0.3);
-    color: rgba(255, 255, 255, 0.7);
-    padding: 8px 24px;
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
     font-family: var(--font-main);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.84rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .map-toggle-btn:hover {
-    border-color: var(--secondary-color);
-    color: var(--secondary-color);
+    color: var(--text-primary);
+    background: rgba(148, 163, 184, 0.08);
 }
 
 .map-toggle-btn.active {
-    background: var(--secondary-color);
-    color: var(--primary-color);
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 12px rgba(0, 242, 255, 0.3);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+
+.map-coords-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.map-coords-copy {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: border-color var(--transition-base), color var(--transition-base);
+}
+
+.map-coords-copy:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.map-coords-copy:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .map-container {
     width: 100%;
-    height: 420px;
-    border-radius: 10px;
+    height: 440px;
+    border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid rgba(0, 242, 255, 0.2);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-base);
 }
 
-/* Map popup */
+/* OpenLayers popup */
 .ol-popup {
-    position: absolute;
-    background: rgba(0, 0, 0, 0.85);
-    border: 1px solid var(--secondary-color);
-    border-radius: 8px;
-    padding: 12px 28px 12px 12px;
-    color: var(--text-color);
-    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
-    max-width: 200px;
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 2rem 0.65rem 0.75rem;
+    color: var(--text-primary);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    min-width: 175px;
 }
 
 .ol-popup::after {
     content: '';
     position: absolute;
-    bottom: -8px;
+    bottom: -7px;
     left: 50%;
     transform: translateX(-50%);
-    border-width: 8px 8px 0;
+    border-width: 7px 7px 0;
     border-style: solid;
-    border-color: var(--secondary-color) transparent transparent;
+    border-color: var(--bg-surface) transparent transparent;
 }
 
 .popup-closer {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
-    font-size: 16px;
-    color: var(--secondary-color);
-    transition: all 0.3s ease;
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .popup-closer:hover {
-    color: #fff;
-    transform: scale(1.2);
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text-primary);
 }
 
 .popup-content {
-    font-size: 12px;
-    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
 }
 
 .popup-content p {
-    margin: 3px 0;
-    color: var(--secondary-color);
+    margin: 2px 0;
+    color: var(--text-primary);
     white-space: nowrap;
 }
 
-/* OL zoom controls */
+/* OpenLayers theme tokens & controls */
+#map {
+    --ol-background-color: #121b2b;
+    --ol-accent-background-color: #172236;
+    --ol-subtle-background-color: rgba(18, 27, 43, 0.88);
+    --ol-partial-background-color: rgba(10, 15, 24, 0.88);
+    --ol-foreground-color: #f1f5f9;
+    --ol-subtle-foreground-color: #cbd5e1;
+    --ol-brand-color: #38bdf8;
+}
+
 .ol-zoom {
-    background-color: rgba(0, 0, 0, 0.8) !important;
-    border: 1px solid var(--secondary-color) !important;
-    border-radius: 6px !important;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 2px;
 }
 
 .ol-zoom-in,
 .ol-zoom-out {
-    background-color: transparent !important;
-    color: var(--secondary-color) !important;
-    border: none !important;
-    transition: all 0.3s ease !important;
+    border-radius: 6px !important;
 }
 
 .ol-zoom-in:hover,
 .ol-zoom-out:hover {
-    background-color: var(--secondary-color) !important;
-    color: var(--primary-color) !important;
+    background-color: var(--accent) !important;
+    color: var(--accent-ink) !important;
 }
 
 /* =============================================
-   LIGHTBOX / MODAL
+   ACCESSIBLE LIGHTBOX GALLERY
    ============================================= */
 .lightbox-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(5, 8, 15, 0.92);
+    backdrop-filter: blur(4px);
     z-index: 9999;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    padding: 2rem;
+    padding: 1.5rem;
 }
 
 .lightbox-overlay.show {
     display: flex;
-    animation: fadeIn 0.3s ease;
+}
+
+.lightbox-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.lightbox-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
 }
 
 .lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    color: white;
-    font-size: 2.5rem;
-    cursor: pointer;
-    transition: all 0.3s;
-    z-index: 10001;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-base);
+    color: var(--text-secondary);
+    font-size: 1.3rem;
     line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .lightbox-close:hover {
-    color: var(--secondary-color);
-    transform: scale(1.2);
+    border-color: var(--accent);
+    color: var(--text-primary);
 }
 
-.lightbox-content {
-    max-width: 850px;
-    width: 100%;
-    text-align: center;
+.lightbox-stage {
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
 }
 
-.lightbox-content img {
+.lightbox-stage img {
     width: 100%;
-    max-height: 70vh;
+    max-height: 64vh;
     object-fit: contain;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 242, 255, 0.2);
-    margin-bottom: 1rem;
+    display: block;
+}
+
+.lightbox-footer {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.lightbox-caption-wrap {
+    flex: 1 1 320px;
+}
+
+.lightbox-caption {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.2rem;
+}
+
+.lightbox-counter {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 0.76rem;
 }
 
 .lightbox-nav {
     display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 1rem;
+    gap: 0.55rem;
 }
 
 .lightbox-nav button {
-    background: rgba(0, 242, 255, 0.1);
-    border: 1px solid rgba(0, 242, 255, 0.3);
-    color: var(--secondary-color);
-    padding: 10px 24px;
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--bg-base);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-family: var(--font-main);
+    font-size: 0.85rem;
     font-weight: 600;
-    transition: all 0.3s;
+    transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .lightbox-nav button:hover {
-    background: var(--secondary-color);
-    color: var(--primary-color);
+    border-color: var(--accent);
+    background: var(--bg-surface-hover);
 }
 
-.lightbox-counter {
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.85rem;
-    margin-top: 0.75rem;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-/* =============================================
-   MAP RESPONSIVE
-   ============================================= */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .map-card {
-        width: 95%;
-        padding: 15px;
+        padding: 0.95rem;
     }
 
     .map-container {
-        height: 350px;
+        height: 340px;
+    }
+
+    .map-toolbar {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .map-controls {
-        flex-direction: column;
-        align-items: center;
+        width: 100%;
     }
 
     .map-toggle-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .map-coords-bar {
+        justify-content: space-between;
+    }
+
+    .lightbox-overlay {
+        padding: 0.75rem;
+    }
+
+    .lightbox-dialog {
+        padding: 1rem;
+    }
+
+    .lightbox-nav {
         width: 100%;
-        max-width: 250px;
+    }
+
+    .lightbox-nav button {
+        flex: 1;
+        justify-content: center;
     }
 }

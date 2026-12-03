@@ -1,97 +1,305 @@
 /* ==============================================
-   TYPEWRITER EFFECT — Infinite Loop
-   Frases: Desarrollador GIS, Especialista en Datos Espaciales, Web Developer
-   Escribe letra por letra → pausa 2s → borra → siguiente → bucle infinito
+   MAIN PORTFOLIO SCRIPT
+   - Navbar scroll state & scroll spy
+   - Mobile menu collapse
+   - Back to top button
+   - IntersectionObserver reveal
+   - Project category filters
+   - Project technical detail modal
+   - Clipboard email copy
    ============================================== */
 (function () {
-    const phrases = ['Desarrollador GIS', 'Especialista en Datos Espaciales', 'Web Developer'];
-    const el = document.getElementById('typewriter');
-    let phraseIdx = 0, charIdx = 0, isDeleting = false;
-    const TYPE_SPEED = 80, DELETE_SPEED = 40, PAUSE = 2000;
+    'use strict';
 
-    function tick() {
-        const current = phrases[phraseIdx];
-        if (!isDeleting) {
-            el.textContent = current.substring(0, charIdx + 1);
-            charIdx++;
-            if (charIdx === current.length) {
-                isDeleting = true;
-                setTimeout(tick, PAUSE);
-                return;
-            }
-            setTimeout(tick, TYPE_SPEED);
-        } else {
-            el.textContent = current.substring(0, charIdx - 1);
-            charIdx--;
-            if (charIdx === 0) {
-                isDeleting = false;
-                phraseIdx = (phraseIdx + 1) % phrases.length;
-                setTimeout(tick, 300);
-                return;
-            }
-            setTimeout(tick, DELETE_SPEED);
+    const navbar = document.getElementById('main-navbar');
+    const navCollapseEl = document.getElementById('navbarNav');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+    const backToTopBtn = document.getElementById('backToTop');
+
+    function onScroll() {
+        const y = window.scrollY || window.pageYOffset;
+
+        if (navbar) {
+            navbar.classList.toggle('scrolled', y > 24);
         }
-    }
-    tick();
-})();
 
-/* ==============================================
-   SCROLL SPY — Active Nav Link
-   Resalta la sección visible en el menú
-   ============================================== */
-(function () {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const navCollapse = document.querySelector('.navbar-collapse');
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('show', y > 400);
+        }
 
-    // Cerrar menú móvil al hacer click en un link
-    navLinks.forEach(l => l.addEventListener('click', () => {
-        if (navCollapse.classList.contains('show')) navCollapse.classList.remove('show');
-    }));
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(s => {
-            if (scrollY >= s.offsetTop - 200) current = s.id;
+        let activeId = '';
+        sections.forEach(function (sec) {
+            if (y >= sec.offsetTop - 160) {
+                activeId = sec.id;
+            }
         });
-        navLinks.forEach(l => {
-            l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+
+        const nearBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 40);
+        if (nearBottom && sections.length) {
+            activeId = sections[sections.length - 1].id;
+        }
+
+        navLinks.forEach(function (link) {
+            const href = link.getAttribute('href');
+            const isMatch = href === '#' + activeId;
+            link.classList.toggle('active', isMatch);
+            if (isMatch) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Collapse mobile nav after link click
+    navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (navCollapseEl && navCollapseEl.classList.contains('show')) {
+                if (window.bootstrap && window.bootstrap.Collapse) {
+                    const instance = window.bootstrap.Collapse.getOrCreateInstance(navCollapseEl);
+                    instance.hide();
+                } else {
+                    navCollapseEl.classList.remove('show');
+                }
+            }
         });
     });
-})();
 
-/* ==============================================
-   BACK TO TOP — Aparece después de 400px
-   ============================================== */
-(function () {
-    const btn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => btn.classList.toggle('show', scrollY > 400));
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-})();
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 
-/* ==============================================
-   INTERSECTION OBSERVER — Animaciones de scroll
-   Fade-in + slide-up para cada sección
-   ============================================== */
-(function () {
-    // Animación general de secciones
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    // Subtle section reveal respecting reduced motion
+    const animatedSections = document.querySelectorAll('.animate-on-scroll');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Animación de barras de progreso de habilidades
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.querySelectorAll('.skill-item').forEach(item => {
-                    const pct = item.dataset.percent || 50;
-                    item.querySelector('.skill-bar-fill').style.width = pct + '%';
-                });
-                skillObserver.unobserve(e.target);
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        animatedSections.forEach(function (el) {
+            el.classList.add('visible');
+        });
+    } else {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        animatedSections.forEach(function (el) {
+            observer.observe(el);
+        });
+    }
+
+    // Project category filter pills
+    const filterButtons = document.querySelectorAll('[data-project-filter]');
+    const projectGroups = document.querySelectorAll('[data-project-group]');
+
+    filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const filter = btn.getAttribute('data-project-filter');
+
+            filterButtons.forEach(function (b) {
+                const isSelected = b === btn;
+                b.classList.toggle('active', isSelected);
+                b.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            projectGroups.forEach(function (group) {
+                const groupType = group.getAttribute('data-project-group');
+                const shouldShow = filter === 'all' || filter === groupType;
+                group.classList.toggle('is-hidden', !shouldShow);
+            });
+        });
+    });
+
+    // Copy email helper
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async function () {
+            const email = copyEmailBtn.getAttribute('data-email') || 'ayalanacor@gmail.com';
+            const labelSpan = copyEmailBtn.querySelector('.copy-label');
+            try {
+                await navigator.clipboard.writeText(email);
+                if (labelSpan) {
+                    labelSpan.textContent = 'Correo copiado';
+                    setTimeout(function () {
+                        labelSpan.textContent = 'Copiar correo';
+                    }, 2200);
+                }
+            } catch {
+                window.location.href = 'mailto:' + email;
             }
         });
-    }, { threshold: 0.2 });
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) skillObserver.observe(skillsSection);
+    }
+
+    // Technical Detail Modal
+    const detailModal = document.getElementById('project-modal');
+    const detailCloseBtn = document.getElementById('project-modal-close');
+    const detailTitle = document.getElementById('project-modal-title');
+    const detailSubtitle = document.getElementById('project-modal-subtitle');
+    const detailBody = document.getElementById('project-modal-body');
+    const detailGalleryBtn = document.getElementById('project-modal-gallery');
+    let lastTriggerEl = null;
+    let activeProjectKey = null;
+
+    function createDetailBox(title, content, isList) {
+        const box = document.createElement('div');
+        box.className = 'detail-section-box';
+
+        const heading = document.createElement('h4');
+        heading.textContent = title;
+        box.appendChild(heading);
+
+        if (isList && Array.isArray(content)) {
+            const ul = document.createElement('ul');
+            content.forEach(function (item) {
+                const li = document.createElement('li');
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+            box.appendChild(ul);
+        } else {
+            const p = document.createElement('p');
+            p.textContent = content;
+            box.appendChild(p);
+        }
+        return box;
+    }
+
+    function openProjectDetail(projectKey, triggerEl) {
+        const catalog = window.PROJECTS_DATA || {};
+        const project = catalog[projectKey];
+        if (!project || !detailModal || !detailBody) return;
+
+        lastTriggerEl = triggerEl || document.activeElement;
+        activeProjectKey = projectKey;
+
+        detailTitle.textContent = project.title;
+        detailSubtitle.textContent = project.categoryLabel + ' · ' + project.role;
+
+        detailBody.innerHTML = '';
+        const grid = document.createElement('div');
+        grid.className = 'detail-modal-grid';
+        grid.appendChild(createDetailBox('Problema abordado', project.problem, false));
+        grid.appendChild(createDetailBox('Solución implementada', project.solution, false));
+        grid.appendChild(createDetailBox('Arquitectura tecnológica', project.architecture, false));
+        grid.appendChild(createDetailBox(
+            project.category === 'fullstack' ? 'Funcionalidades y módulos' : 'Funcionalidades implementadas',
+            project.highlights,
+            true
+        ));
+        grid.appendChild(createDetailBox('Mi participación', project.role + ' — ' + project.summary, false));
+
+        const techBox = document.createElement('div');
+        techBox.className = 'detail-section-box';
+        const techHeading = document.createElement('h4');
+        techHeading.textContent = 'Tecnologías utilizadas';
+        techBox.appendChild(techHeading);
+
+        const chipsWrap = document.createElement('div');
+        chipsWrap.className = 'project-chips';
+        chipsWrap.style.marginBottom = '0';
+        project.technologies.forEach(function (tech) {
+            const chip = document.createElement('span');
+            chip.className = 'tech-chip';
+            chip.textContent = tech;
+            chipsWrap.appendChild(chip);
+        });
+        techBox.appendChild(chipsWrap);
+        grid.appendChild(techBox);
+
+        detailBody.appendChild(grid);
+
+        if (detailGalleryBtn) {
+            const hasImages = Array.isArray(project.images) && project.images.length > 0;
+            detailGalleryBtn.style.display = hasImages ? 'inline-flex' : 'none';
+            detailGalleryBtn.textContent = hasImages
+                ? 'Ver capturas (' + project.images.length + ')'
+                : 'Ver capturas';
+        }
+
+        detailModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        if (detailCloseBtn) {
+            detailCloseBtn.focus();
+        }
+    }
+
+    function closeProjectDetail(restoreFocus) {
+        if (!detailModal || !detailModal.classList.contains('show')) return;
+        detailModal.classList.remove('show');
+        document.body.style.overflow = '';
+        if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+            lastTriggerEl.focus();
+        }
+    }
+
+    document.querySelectorAll('[data-project-detail]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            openProjectDetail(btn.getAttribute('data-project-detail'), btn);
+        });
+    });
+
+    if (detailCloseBtn) {
+        detailCloseBtn.addEventListener('click', function () {
+            closeProjectDetail(true);
+        });
+    }
+
+    if (detailModal) {
+        detailModal.addEventListener('click', function (e) {
+            if (e.target === detailModal) {
+                closeProjectDetail(true);
+            }
+        });
+    }
+
+    if (detailGalleryBtn) {
+        detailGalleryBtn.addEventListener('click', function () {
+            const key = activeProjectKey;
+            const trigger = lastTriggerEl;
+            closeProjectDetail(false);
+            if (key && typeof window.openLightbox === 'function') {
+                window.openLightbox(key, trigger);
+            }
+        });
+    }
+
+    function trapDialogFocus(dialogRoot, e) {
+        if (e.key !== 'Tab' || !dialogRoot) return;
+        const focusables = Array.from(dialogRoot.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+            return el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    window.trapDialogFocus = trapDialogFocus;
+
+    document.addEventListener('keydown', function (e) {
+        if (!detailModal || !detailModal.classList.contains('show')) return;
+        if (e.key === 'Escape') {
+            closeProjectDetail(true);
+        } else {
+            trapDialogFocus(detailModal, e);
+        }
+    });
 })();
