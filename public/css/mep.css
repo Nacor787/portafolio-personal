@@ -67,6 +67,13 @@
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: var(--text-secondary);
+    max-width: 100%;
+    min-width: 0;
+}
+
+#map-coords-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .map-coords-copy {
@@ -278,7 +285,8 @@
 }
 
 .lightbox-caption-wrap {
-    flex: 1 1 320px;
+    flex: 1 1 220px;
+    min-width: 0;
 }
 
 .lightbox-caption {
@@ -343,7 +351,12 @@
     }
 
     .map-coords-bar {
+        width: 100%;
         justify-content: space-between;
+    }
+
+    .map-coords-copy {
+        flex-shrink: 0;
     }
 
     .lightbox-overlay {
